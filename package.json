@@ -1,0 +1,21 @@
+{
+  "name": "haotian-medical-ordering",
+  "version": "1.0.0",
+  "private": true,
+  "description": "医药渠道订货 H5、业务员端与管理端",
+  "scripts": {
+    "build": "node build-standalone.js && node deploy/build-deploy.js",
+    "start": "node deploy/server.js",
+    "railway:start": "node deploy/server.js",
+    "check": "node --check deploy/server.js && node --check deploy/db.js && node --check deploy/restore-backup.js && node --check deploy/audit-default-passwords.js",
+    "test": "npm run check && npm run test:api",
+    "test:api": "node deploy/tests/production-hardening.mjs && node deploy/tests/clean-demo-data.mjs && node deploy/tests/api-admin-crud.mjs",
+    "test:prod": "node deploy/tests/production-hardening.mjs",
+    "test:e2e": "powershell -ExecutionPolicy Bypass -File deploy/tests/run-e2e.ps1"
+  },
+  "dependencies": {
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "better-sqlite3": "^12.4.1",
+    "tesseract.js": "^7.0.0"
+  }
+}

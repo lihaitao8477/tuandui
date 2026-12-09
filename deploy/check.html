@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3B36">
+<title>连接自检 · 浩田医药订货</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;padding:22px 18px 40px;
+       background:linear-gradient(180deg,#0F4C46,#0B3B36 55%,#082E2A);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;color:#173532}
+  .wrap{max-width:460px;margin:0 auto}
+  .hd{color:#fff;text-align:center;margin-bottom:18px}
+  .hd h1{font-size:20px;margin:0 0 4px;font-weight:600}
+  .hd p{font-size:13px;color:#A8C7C2;margin:0}
+  .card{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 18px 44px rgba(0,0,0,.26)}
+  .big{border-radius:12px;padding:16px 14px;text-align:center;font-size:17px;font-weight:600;margin-bottom:16px;
+       background:#EEF1F0;color:#4A5B58;transition:.2s}
+  .big.ok{background:#E7F6F1;color:#0F766E}
+  .big.err{background:#FBECEA;color:#B4443C}
+  .big.warn{background:#FDF3E0;color:#A06A18}
+  .rows{font-size:13px;border-top:1px solid #EDF1F0}
+  .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #EDF1F0}
+  .r b{font-weight:400;color:#7C8D8A;flex:0 0 auto}
+  .r span{text-align:right;word-break:break-all;color:#173532;font-weight:500}
+  .r span.ok{color:#0F766E}
+  .r span.err{color:#B4443C}
+  .fix{margin-top:16px;padding:14px;border-radius:12px;background:#F6F8F7;font-size:13px;line-height:1.75;color:#3D4F4C}
+  .fix h3{margin:0 0 8px;font-size:14px;color:#0F4C46}
+  .fix ol{margin:0;padding-left:20px}
+  .fix li{margin-bottom:6px}
+  .fix code{background:#E6EBE9;padding:1px 5px;border-radius:4px;font-size:12px}
+  .btns{display:flex;gap:10px;margin-top:16px}
+  .btns a,.btns button{flex:1;text-align:center;border:0;border-radius:11px;padding:13px 0;font-size:15px;
+        font-weight:600;font-family:inherit;text-decoration:none}
+  .go{background:#0F766E;color:#fff}
+  .ghost{background:#EEF1F0;color:#4A5B58}
+  .tip{margin-top:18px;text-align:center;font-size:11px;color:#7FA09B;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <h1>连接自检</h1>
+    <p>连不上服务器时，先打开这一页</p>
+  </div>
+  <div class="card">
+    <div class="big" id="big">正在检测…</div>
+    <div class="rows" id="rows"></div>
+    <div class="fix" id="fix" hidden></div>
+    <div class="btns">
+      <a class="go" id="go" hidden>进入县区经理端</a>
+      <button class="ghost" id="again">重新检测</button>
+    </div>
+  </div>
+  <div class="tip">
+    本页只做只读检测，不会改动服务器上的任何数据
+  </div>
+</div>
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var T = qs.get('t') || '';
+  var big = document.getElementById('big');
+  var rows = document.getElementById('rows');
+  var fix = document.getElementById('fix');
+  var go = document.getElementById('go');
+  var again = document.getElementById('again');
+
+  var HOST = location.hostname;
+  var PORT = location.port || '80';
+  var ORIGIN = location.protocol + '//' + location.host;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[<>&]/g, function (c) {
+    return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c];
+  }); }
+
+  function row(k, v, cls) {
+    var d = document.createElement('div');
+    d.className = 'r';
+    d.innerHTML = '<b>' + esc(k) + '</b><span' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(v) + '</span>';
+    rows.appendChild(d);
+    return d.querySelector('span');
+  }
+
+  function setBig(text, kind) {
+    big.textContent = text;
+    big.className = 'big' + (kind ? ' ' + kind : '');
+  }
+
+  function showFix(title, items) {
+    fix.hidden = false;
+    fix.innerHTML = '<h3>' + esc(title) + '</h3><ol>' +
+      items.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ol>';
+  }
+
+  function reset() {
+    rows.innerHTML = '';
+    fix.hidden = true;
+    fix.innerHTML = '';
+    go.hidden = true;
+    rows.hidden = false;
+    setBig('正在检测…', '');
+  }
+
+  function run() {
+    reset();
+    row('访问地址', ORIGIN);
+    row('服务器 IP', HOST);
+    row('端口', PORT + (PORT === '80' ? '（默认端口）' : '（非默认端口）'));
+    var tokSpan = row('访问口令', T ? '已携带' : '未携带', T ? 'ok' : 'err');
+
+    var url = ORIGIN + '/api/health' + (T ? '?t=' + encodeURIComponent(T) : '');
+    var t0 = Date.now();
+    var timer = setTimeout(function () {
+      setBig('响应超时', 'err');
+      row('检测结果', '超过 15 秒没有响应', 'err');
+      showFix('手机到服务器不通，多半是端口被网络屏蔽', [
+        '换一个网络再点「重新检测」：在 4G 和 WiFi 之间切换试一次',
+        '改用默认端口访问 <code>' + esc(location.protocol) + '//' + esc(HOST) + '/check.html</code>（不带 :' + esc(PORT) + '）',
+        '确认服务器已放行该端口（安全组里要有对应规则）',
+        '实在不行把这一页截图发给技术，让他看「检测结果」这一行'
+      ]);
+    }, 15000);
+
+    fetch(url, { cache: 'no-store' })
+      .then(function (r) {
+        var ms = Date.now() - t0;
+        if (r.status === 401) {
+          clearTimeout(timer);
+          setBig('口令未生效', 'warn');
+          row('检测结果', 'HTTP 401 需要访问口令', 'err');
+          row('响应耗时', ms + ' ms');
+          showFix('服务器是通的，只是没带访问口令', [
+            '地址后面加上口令：<code>' + esc(ORIGIN) + '/check.html?t=你的口令</code>',
+            '口令由部署方单独提供，请勿写入聊天、文档或二维码',
+            '带口令打开一次后，30 天内不用再带'
+          ]);
+          return null;
+        }
+        if (!r.ok) {
+          clearTimeout(timer);
+          setBig('服务器返回异常', 'err');
+          row('检测结果', 'HTTP ' + r.status, 'err');
+          row('响应耗时', ms + ' ms');
+          showFix('服务在跑，但这个接口出错了', [
+            '稍等几秒再点「重新检测」',
+            '仍然异常就把这一页截图发给技术'
+          ]);
+          return null;
+        }
+        return r.json().then(function (j) {
+          clearTimeout(timer);
+          if (!j || !j.ok) {
+            setBig('服务器异常', 'err');
+            row('检测结果', '返回内容异常', 'err');
+            return;
+          }
+          setBig('连接正常', 'ok');
+          if (!T && tokSpan) { tokSpan.textContent = '已记住（30 天内免带）'; tokSpan.className = 'ok'; }
+          row('检测结果', 'HTTP 200', 'ok');
+          row('响应耗时', ms + ' ms（越小越顺）', ms < 800 ? 'ok' : '');
+          row('数据版本', 'v' + j.version + (j.hasData ? '（已有数据）' : '（空库，需先登录）'));
+          row('轮询间隔', (j.pollMs || 5000) + ' ms');
+          row('压缩传输', j.gzip ? '已开启' : '未开启');
+          row('口令防护', j.tokenProtected ? '已开启' : '未开启');
+          go.hidden = false;
+          go.href = ORIGIN + '/salesman/index.html' + (T ? '?t=' + encodeURIComponent(T) : '');
+          rows.hidden = false;
+        });
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        setBig('连不上服务器', 'err');
+        row('检测结果', '请求被网络阻断或地址不可达', 'err');
+        showFix('这台手机到服务器的路不通', [
+          '先在 4G 和 WiFi 之间切换，再点「重新检测」',
+          '部分单位 / 药店 WiFi 只放行 80、443，会屏蔽 ' + esc(PORT) + ' 这类端口',
+          '试默认端口：<code>' + esc(location.protocol) + '//' + esc(HOST) + '/check.html</code>',
+          '若仍不通，请检查 Railway 服务是否已生成公开域名，且健康检查已通过'
+        ]);
+      });
+  }
+
+  again.onclick = run;
+  run();
+})();
+</script>
+</body>
+</html>

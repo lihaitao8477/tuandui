@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3B36">
+<title>确认登录 · 管理后台</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+       background:linear-gradient(180deg,#0F4C46,#0B3B36 62%,#082E2A);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;color:#173532}
+  .card{width:100%;max-width:360px;background:#fff;border-radius:20px;padding:28px 22px;text-align:center;
+        box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .ico{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;
+       background:linear-gradient(135deg,#F5E6B8,#C9A84C)}
+  h1{font-size:19px;margin:0 0 6px;font-weight:600}
+  .sub{font-size:13px;color:#6B7C79;margin:0}
+  .hint{margin-top:14px;padding:10px 12px;background:#F3F7F6;border-radius:10px;font-size:12px;
+        color:#4A5B58;text-align:left;line-height:1.55}
+  .row{display:flex;gap:10px;margin-top:20px}
+  button{flex:1;border:0;border-radius:12px;padding:14px 0;font-size:16px;font-weight:600;font-family:inherit}
+  .ok{background:#0F766E;color:#fff}
+  .no{background:#EEF1F0;color:#4A5B58}
+  .state{margin-top:16px;font-size:13px;min-height:20px;color:#6B7C79}
+  .foot{margin-top:14px;font-size:11px;color:#9AA8A5;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="ico">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#134E4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+    </svg>
+  </div>
+  <h1>确认登录管理后台</h1>
+  <p class="sub">授权电脑端以管理员身份登录</p>
+  <div class="hint">请确认这是你本人正在登录电脑端。<br>确认后电脑端会自动进入管理后台，无需再输账号密码。</div>
+  <div id="login-box" hidden style="margin-top:16px;text-align:left">
+    <div style="font-size:12px;color:#6B7C79;margin-bottom:6px">首次确认请先登录管理员账号</div>
+    <input id="admin-user" value="admin" placeholder="管理员账号" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:11px 12px;border:1px solid #DCE4E2;border-radius:9px;font:14px inherit">
+    <input id="admin-pwd" type="password" placeholder="管理员密码" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #DCE4E2;border-radius:9px;font:14px inherit">
+    <button class="ok" id="login" style="width:100%;margin-top:10px">登录并确认</button>
+  </div>
+  <div class="row">
+    <button class="no" id="cancel">取消</button>
+    <button class="ok" id="confirm">确认登录</button>
+  </div>
+  <div class="state" id="state"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+(function () {
+  var q = new URL(location.href).searchParams.get('qr') || '';
+  var stateEl = document.getElementById('state');
+  var foot = document.getElementById('foot');
+  var confirmBtn = document.getElementById('confirm');
+  var cancelBtn = document.getElementById('cancel');
+  var loginBox = document.getElementById('login-box');
+  var loginBtn = document.getElementById('login');
+  var confirmed = false;
+
+  function setState(t, k) {
+    stateEl.textContent = t;
+    stateEl.style.color = k === 'err' ? '#B4443C' : (k === 'ok' ? '#0F766E' : '#6B7C79');
+  }
+
+  if (!q) {
+    setState('二维码无效，请回到电脑端刷新后重新扫码', 'err');
+    confirmBtn.disabled = true;
+    return;
+  }
+  foot.textContent = '会话编号 ' + q;
+
+  function confirmLogin() {
+    if (confirmed) return;
+    confirmBtn.disabled = true;
+    setState('正在确认…');
+    fetch('/api/auth/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ qid: q })
+    }).then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) { confirmed = true; setState('已确认，电脑端正在登录，本页可以关闭', 'ok'); }
+        else setState((j && j.error) || '确认失败，请重试', 'err');
+      })
+      .catch(function () { setState('网络异常，请重试', 'err'); })
+      .then(function () { confirmBtn.disabled = confirmed; });
+  }
+
+  confirmBtn.onclick = confirmLogin;
+
+  loginBtn.onclick = function () {
+    var username = document.getElementById('admin-user').value.trim();
+    var password = document.getElementById('admin-pwd').value;
+    loginBtn.disabled = true;
+    setState('正在验证管理员账号…');
+    fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: username, password: password })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (o) {
+        if (!o.ok || !o.j || !o.j.ok) throw new Error(o.j && o.j.error || '登录失败');
+        loginBox.hidden = true;
+        confirmLogin();
+      })
+      .catch(function (e) { setState(e.message || '登录失败', 'err'); })
+      .then(function () { loginBtn.disabled = false; });
+  };
+
+  cancelBtn.onclick = function () { setState('已取消，本页可以关闭'); };
+
+  fetch('/api/auth/me', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && j.ok && ['super_admin', 'county_admin', 'finance', 'operator'].indexOf(j.role) >= 0) {
+        loginBox.hidden = true;
+        setState('身份已确认，请点击「确认登录」');
+      } else {
+        loginBox.hidden = false;
+        confirmBtn.disabled = true;
+        setState('请先登录管理员账号');
+      }
+    })
+    .catch(function () {
+      loginBox.hidden = false;
+      confirmBtn.disabled = true;
+      setState('无法连接服务器');
+    });
+})();
+</script>
+</body>
+</html>

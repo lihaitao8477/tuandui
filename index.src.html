@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海涛团队订货系统 · 三端统一入口</title>
+<link rel="stylesheet" href="shared/app.css">
+<style>
+body{background:linear-gradient(140deg,#E8F1F0,#F4F7F8 45%,#FBF6EA);min-height:100vh;padding:40px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+.hd{text-align:center;margin-bottom:38px}
+.hd .logo{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#F5E6B8,#C9A84C);display:grid;place-items:center;margin:0 auto 16px;color:#134E4A;font-size:24px;font-weight:800;box-shadow:0 12px 30px rgba(160,126,40,.25)}
+.hd h1{font-size:30px;letter-spacing:-.03em}
+.hd p{color:var(--muted);margin-top:8px;font-size:13px}
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;box-shadow:var(--sh-1);transition:all var(--t2) var(--spring);position:relative;overflow:hidden;display:block}
+.entry::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(204,251,241,.5) 48%,transparent 70%);transform:translateX(-130%);transition:transform 700ms var(--standard)}
+.entry:hover{transform:translateY(-6px);box-shadow:var(--sh-2);border-color:var(--primary-soft)}
+.entry:hover::before{transform:translateX(130%)}
+.entry .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:25px;margin-bottom:18px}
+.entry h3{font-size:17px;margin-bottom:8px}
+.entry p{font-size:12px;color:var(--muted);line-height:1.7;min-height:60px}
+.entry .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.entry .go{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--primary);font-size:12px;font-weight:700}
+.foot{margin-top:28px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:800px){.entries{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="logo">海</div>
+    <h1>海涛团队订货系统</h1>
+    <p>基于县区经理端 SOP 与管理端 SOP 开发 · 三端完整功能 · 3~4 级页面可用</p>
+  </div>
+
+  <div class="entries">
+    <a class="entry" href="salesman/index.html">
+      <div class="ic" style="background:#E6F5F2">📱</div>
+      <h3>县区经理端 · 移动端</h3>
+      <p>县区经理与药店客户共用的移动 PWA。注册审核、客户资质、购物广场、购物车、采购单、三种支付、业绩排名、会议提醒、活动政策、会员积分广场与兑换。</p>
+      <div class="tags"><span class="badge ok">免验证码注册</span><span class="badge gold">1元=1分</span><span class="badge info">购物车飞入</span></div>
+      <div class="go">进入县区经理端 →</div>
+    </a>
+
+    <a class="entry" href="admin-mobile/index.html">
+      <div class="ic" style="background:#FBF3DF">✅</div>
+      <h3>管理端 · 手机版</h3>
+      <p>面向管理员的审批工作台。注册审核、客户账号审核、资质审核、采购单审核、账户支付确认、药品与活动配置、积分兑换广场、业绩排名与会议提醒。</p>
+      <div class="tags"><span class="badge warn">待办审批</span><span class="badge ok">移动审批</span><span class="badge info">配置同步</span></div>
+      <div class="go">进入管理端手机版 →</div>
+    </a>
+
+    <a class="entry" href="admin-pc/index.html">
+      <div class="ic" style="background:#E8F0FC">🖥️</div>
+      <h3>管理端 · PC 控制台</h3>
+      <p>完整后台控制台。22 个一级导航、各级 3~4 级页面：组织审核、业务管理、财务支付、会员积分、业绩协同、审计日志，含全局搜索与数据看板。</p>
+      <div class="tags"><span class="badge ok">22 个导航</span><span class="badge gold">数据可视化</span><span class="badge info">全量审计</span></div>
+      <div class="go">进入 PC 控制台 →</div>
+    </a>
+  </div>
+
+  <div class="foot">
+    三端共享 localStorage 数据层，业务数据互通：县区经理提交采购单 → 管理端审核 → 支付 → 积分自动入账 → 积分广场兑换 → 管理端履约。<br>
+    请使用管理员分配的账号和访问口令登录，系统不再提供固定管理员入口。<br>
+  </div>
+</div>
+<script src="shared/store.js"></script>
+<script>
+</script>
+</body>
+</html>

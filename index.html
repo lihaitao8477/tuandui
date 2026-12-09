@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海涛团队订货系统 · 三端统一入口</title>
+<!-- ===[INLINED APP.CSS]=== -->
+<style>
+/* ===INLINED APP.CSS=== */
+/* ============================================================
+   海涛团队订货系统 · 三端共享设计系统
+   设计 DNA：深青绿 #0F766E（专业/信任）+ 暖金 #C9A84C（积分/价值）
+   8pt 网格 · 两层克制阴影 · 有意义动效 · WCAG AA
+   ============================================================ */
+:root{
+  --primary:#0F766E; --primary-deep:#134E4A; --primary-dark:#0E4743;
+  --primary-soft:#CCFBF1; --primary-tint:#E6F5F2;
+  --secondary:#14B8A6; --accent:#C9A84C; --accent-soft:#F5E6B8; --accent-tint:#FBF3DF;
+  --bg:#F4F7F8; --surface:#FFFFFF; --surface-variant:#F8FAFA;
+  --text:#14212B; --muted:#5B6B75; --line:#E3EAED; --line-strong:#CBD5D9;
+  --ok:#0F766E; --warn:#B45309; --err:#B42318; --info:#1D4ED8;
+  --ok-bg:#E6F5F2; --warn-bg:#FBF3DF; --err-bg:#FDECEA; --info-bg:#E8F0FC;
+  --pink-bg:#F3E9F7; --purple:#7B4B96;
+  --r-sm:6px; --r-tag:8px; --r-btn:10px; --r-card:14px; --r-panel:12px; --r-lg:18px; --r-pill:999px;
+  --sh-1:0 1px 2px rgba(15,38,42,.05), 0 8px 24px rgba(15,38,42,.08);
+  --sh-2:0 4px 10px rgba(15,38,42,.08), 0 18px 40px rgba(15,38,42,.14);
+  --sh-3:0 12px 30px rgba(15,38,42,.18);
+  --spring:cubic-bezier(.34,1.56,.64,1); --standard:cubic-bezier(.2,0,0,1);
+  --decel:cubic-bezier(0,0,.2,1); --accel:cubic-bezier(.3,0,1,1);
+  --t1:150ms; --t2:220ms; --t3:300ms; --t4:400ms; --t6:600ms; --t7:700ms;
+  --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:20px;--sp6:24px;--sp8:32px;--sp10:40px;--sp12:48px;
+  --ff:"Noto Sans SC","PingFang SC","Microsoft YaHei",Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--ff);color:var(--text);background:var(--bg);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@supports (height:100dvh){html,body,#app{min-height:100dvh}}
+@media (display-mode:standalone){body{background:var(--primary)}.login-wrap{padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- Button ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;
+  border-radius:var(--r-btn);border:1px solid var(--line);background:var(--surface);color:var(--text);
+  font-size:12px;font-weight:600;transition:transform var(--t2) var(--spring),box-shadow var(--t2),background var(--t2),border-color var(--t2);position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh-1);border-color:var(--primary-soft)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.2)}
+.btn.primary:hover{background:var(--primary-deep);box-shadow:0 6px 18px rgba(15,118,110,.32)}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.gold:hover{background:#B4923F}
+.btn.danger{background:var(--err);border-color:var(--err);color:#fff}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--primary)}
+.btn.ghost:hover{background:var(--primary-tint)}
+.btn.xs{min-height:26px;padding:0 8px;font-size:10px;border-radius:8px}
+.btn.sm{min-height:28px;padding:0 10px;font-size:11px;border-radius:var(--r-tag)}
+.btn.lg{min-height:44px;padding:0 22px;font-size:14px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip 550ms var(--standard);pointer-events:none}
+@keyframes rip{to{transform:scale(3.4);opacity:0}}
+
+/* ---------- Badge / Tag ---------- */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:var(--r-pill);white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.err{background:var(--err-bg);color:var(--err)}
+.badge.info{background:var(--info-bg);color:var(--info)}
+.badge.gold{background:var(--accent-tint);color:#8A6A16}
+.badge.muted{background:var(--bg);color:var(--muted)}
+.tag{display:inline-flex;align-items:center;font-size:10px;padding:2px 7px;border-radius:var(--r-sm);background:var(--accent-tint);color:#8A6A16;font-weight:600}
+.tag.g{background:var(--ok-bg);color:var(--ok)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--secondary);flex:none}
+.dot.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(20,184,166,.55)}50%{box-shadow:0 0 0 5px rgba(20,184,166,0)}}
+
+/* ---------- Card / Panel ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-1);
+  transition:transform var(--t2) var(--spring),box-shadow var(--t2),border-color var(--t2)}
+.card.hoverable{cursor:pointer;position:relative;overflow:hidden}
+.card.hoverable::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,rgba(204,251,241,.5) 48%,transparent 70%);
+  transform:translateX(-130%);transition:transform 700ms var(--standard)}
+.card.hoverable:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--primary-soft)}
+.card.hoverable:hover::after{transform:translateX(130%)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);box-shadow:var(--sh-1);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.panel-head h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.panel-head h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--primary)}
+.panel-body{padding:18px}
+
+/* ---------- Form ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field label .req{color:var(--err);margin-left:2px}
+.input,.select,.textarea{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-btn);
+  background:var(--surface);transition:border-color var(--t2),box-shadow var(--t2),background var(--t2);font-size:13px}
+.input:hover,.select:hover,.textarea:hover{border-color:var(--line-strong)}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.1);background:#fff}
+.textarea{min-height:90px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px}
+.form-grid .full{grid-column:1/-1}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;padding-top:8px;border-top:1px solid var(--line);margin-top:8px}
+
+/* ---------- Table ---------- */
+.table-wrap{overflow:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px}
+table.tbl th{text-align:left;padding:11px 14px;background:var(--surface-variant);color:var(--muted);font-weight:600;font-size:11px;
+  border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+table.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}
+table.tbl tr{transition:background var(--t1)}
+table.tbl tbody tr{cursor:pointer}
+table.tbl tbody tr:hover{background:var(--primary-tint)}
+table.tbl tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
+table.tbl tbody tr:last-child td{border-bottom:none}
+.tbl .num{font-weight:700;font-variant-numeric:tabular-nums}
+.tbl .money{color:var(--err);font-weight:700}
+.tbl .muted{color:var(--muted)}
+.thumb{width:38px;height:38px;border-radius:8px;background:linear-gradient(140deg,var(--primary-tint),#CDEAE3);
+  display:grid;place-items:center;flex:none;transition:transform var(--t2) var(--spring)}
+tr:hover .thumb{transform:scale(1.12) rotate(-4deg)}
+
+/* ---------- Layout helpers ---------- */
+.row{display:flex;align-items:center;gap:10px}
+.col{display:flex;flex-direction:column}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.bold{font-weight:700}
+.center{text-align:center}
+.right{text-align:right}
+.mt1{margin-top:4px}.mt2{margin-top:8px}.mt3{margin-top:12px}.mt4{margin-top:16px}.mt6{margin-top:24px}
+.mb2{margin-bottom:8px}.mb3{margin-bottom:12px}.mb4{margin-bottom:16px}
+.grid{display:grid;gap:14px}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.empty{padding:48px 20px;text-align:center;color:var(--muted)}
+.empty .ico{font-size:40px;opacity:.4;margin-bottom:10px}
+
+/* ---------- Stat ---------- */
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);padding:16px 18px;box-shadow:var(--sh-1);
+  transition:transform var(--t2) var(--spring),box-shadow var(--t2),border-color var(--t2);position:relative;overflow:hidden}
+.stat::after{content:"↗";position:absolute;right:14px;bottom:10px;font-size:16px;color:var(--primary);opacity:0;transition:all var(--t2) var(--spring)}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:var(--primary-soft)}
+.stat:hover::after{opacity:.6;transform:translate(2px,-2px)}
+.stat .lb{font-size:12px;color:var(--muted)}
+.stat .vl{font-size:25px;font-weight:750;margin:8px 0 4px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .vl small{font-size:12px;font-weight:500;color:var(--muted)}
+.stat .sub{font-size:11px;color:var(--primary)}
+.stat.gold .vl{color:#9A7B22}
+
+/* ---------- Toast / Modal ---------- */
+.toast{position:fixed;top:76px;left:50%;transform:translate(-50%,-14px);background:var(--primary-deep);color:#fff;
+  padding:11px 20px;border-radius:var(--r-btn);font-size:12px;font-weight:600;box-shadow:var(--sh-3);
+  opacity:0;pointer-events:none;transition:all var(--t3) var(--spring);z-index:9999;display:flex;align-items:center;gap:8px;max-width:86vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ti{width:16px;height:16px;border-radius:50%;background:var(--secondary);display:grid;place-items:center;font-size:10px;font-style:normal;flex:none}
+.toast.err .ti{background:#F47067}
+.mask{position:fixed;inset:0;background:rgba(10,30,28,.42);z-index:900;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity var(--t3)}
+.mask.show{opacity:1;pointer-events:auto}
+.modal{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-3);width:min(520px,92vw);max-height:86vh;overflow:auto;
+  transform:translateY(16px) scale(.97);transition:transform var(--t3) var(--spring)}
+.modal.modal-wide{width:min(980px,94vw)}
+.admin-mobile-app .modal.modal-wide{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+.admin-mobile-app .modal-head{padding:14px 16px}
+.admin-mobile-app .modal-body{padding:14px}
+.admin-mobile-app .modal-foot{padding:12px 14px;flex-wrap:wrap}
+.admin-mobile-app .modal-foot .btn{flex:1 1 120px}
+.admin-mobile-app .poster-generator-grid{display:block}
+.admin-mobile-app .poster-generator-preview{position:static;margin-top:12px}
+.admin-mobile-app .poster-generator .form-grid{grid-template-columns:1fr}
+.admin-mobile-app .poster-generator,
+.admin-mobile-app .poster-generator *{min-width:0}
+.admin-mobile-app .poster-generator img{max-width:100%;height:auto}
+.mask.show .modal{transform:none}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;background:var(--surface)}
+.modal-head h3{font-size:15px;font-weight:700}
+.modal-body{padding:20px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;z-index:2;background:var(--surface)}
+.x{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--muted);font-size:18px;transition:all var(--t2)}
+.x:hover{background:var(--bg);color:var(--text);transform:rotate(90deg)}
+
+/* ---------- Breadcrumb / Page head ---------- */
+.crumb{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.crumb a{color:var(--muted);transition:color var(--t1)}
+.crumb a:hover{color:var(--primary)}
+.crumb b{color:var(--text)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.page-head h1{font-size:21px;font-weight:750;letter-spacing:-.02em}
+.page-head p{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ---------- Steps / Progress ---------- */
+.steps{display:flex;align-items:center;gap:0;margin:8px 0 20px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+.step .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--muted);font-weight:700;font-size:10px}
+.step.on{color:var(--primary);font-weight:700}
+.step.on .n{background:var(--primary);color:#fff}
+.step.done{color:var(--primary)}
+.step.done .n{background:var(--primary-tint);color:var(--primary)}
+.step-line{width:26px;height:1px;background:var(--line);margin:0 8px}
+.progress{height:6px;border-radius:3px;background:var(--bg);overflow:hidden}
+.progress i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--secondary),var(--primary));width:0;transition:width var(--t7) var(--decel)}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 14px;font-size:12px;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;cursor:pointer;transition:all var(--t2)}
+.tab:hover{color:var(--primary)}
+.tab.on{color:var(--primary);border-bottom-color:var(--primary)}
+
+/* ---------- Filter bar ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters input,.filters select{min-height:36px}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-btn);padding:0 12px;min-width:200px;transition:all var(--t2)}
+.search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.1)}
+.search input{border:none;outline:none;background:transparent;min-height:36px;width:100%;font-size:12px}
+
+/* ---------- Activity promotion ---------- */
+.activity-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.activity-kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);padding:15px 17px;box-shadow:var(--sh-1)}
+.activity-kpi b{display:block;font-size:25px;line-height:1.15;margin-top:5px;color:var(--primary)}
+.activity-kpi span{font-size:11px;color:var(--muted)}
+.activity-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.activity-admin-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;box-shadow:var(--sh-1);cursor:pointer;transition:transform var(--t2) var(--spring),box-shadow var(--t2),border-color var(--t2)}
+.activity-admin-card:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:var(--primary-soft)}
+.activity-admin-cover{position:relative;aspect-ratio:16/8.4;background:#E6F4F0;overflow:hidden}
+.activity-admin-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+.activity-admin-card:hover .activity-admin-cover img{transform:scale(1.025)}
+.activity-admin-body{padding:15px 17px 16px}
+.activity-admin-title{display:flex;align-items:flex-start;gap:9px;justify-content:space-between}
+.activity-admin-title h3{font-size:15px;line-height:1.45}
+.activity-admin-summary{font-size:12px;color:var(--primary);font-weight:600;margin:6px 0}
+.activity-admin-desc{font-size:12px;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.activity-admin-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.activity-admin-actions{display:flex;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.activity-overlay{position:absolute;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.activity-overlay .badge,.activity-overlay .tag{backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.activity-cover{position:relative;margin:-1px -1px 0;background:#DCEFEA;overflow:hidden;border-radius:var(--r-card) var(--r-card) 0 0}
+.activity-cover img{display:block;width:100%;aspect-ratio:16/8.7;object-fit:cover}
+.activity-list-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;margin-bottom:13px;box-shadow:var(--sh-1);cursor:pointer;transition:transform var(--t2) var(--spring),box-shadow var(--t2)}
+.activity-list-card:active{transform:scale(.988)}
+.activity-list-body{padding:14px 15px 15px}
+.activity-list-title{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;font-size:16px;font-weight:750;line-height:1.4}
+.activity-list-summary{font-size:12px;color:var(--primary);font-weight:650;margin-top:6px}
+.activity-list-desc{font-size:12px;line-height:1.68;color:var(--muted);margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.activity-list-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.activity-detail-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;align-items:start}
+.activity-detail-poster{display:block;width:100%;border-radius:var(--r-panel);box-shadow:var(--sh-2);background:#E6F4F0}
+.activity-copy{font-size:13px;line-height:1.85;white-space:pre-line;color:var(--text)}
+.activity-product-list{display:grid;gap:8px}
+.activity-product{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--surface);cursor:pointer;transition:all var(--t2)}
+.activity-product:hover{border-color:var(--primary-soft);background:var(--primary-tint)}
+.activity-product .thumb{flex:none}
+.activity-editor-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.7fr);gap:16px;align-items:start}
+.activity-preview-card{position:sticky;top:16px}
+.activity-image-preview{display:block;width:100%;border-radius:12px;background:#E6F4F0;box-shadow:var(--sh-1)}
+.product-upload-grid{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(260px,1.1fr);gap:22px;align-items:start}
+.product-upload-preview{width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#EAF4F1,#D8EBE6);overflow:hidden;box-shadow:var(--sh-1)}
+.product-upload-preview img,.product-upload-preview svg{display:block;width:100%;height:100%;object-fit:cover}
+.product-upload-preview svg{padding:17%}
+.product-upload-preview>.gift-media{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;margin:0;border:0;border-radius:inherit;background:#fff;box-shadow:none}
+.product-upload-preview>.gift-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.product-upload-preview>.gift-media .gift-emoji{font-size:min(20vw,88px)}
+.logistics-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.logistics-kpi{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-panel);background:linear-gradient(145deg,#F8FCFB,#FFF);box-shadow:var(--sh-1)}
+.logistics-kpi span,.logistics-kpi small{display:block;color:var(--muted);font-size:11px}
+.logistics-kpi b{display:block;margin:7px 0 5px;font-size:27px;line-height:1;color:var(--primary-deep);font-variant-numeric:tabular-nums}
+.logistics-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.logistics-panel{min-width:0}
+.logistics-table tbody tr{cursor:default}
+.logistics-table tbody tr:hover td:first-child{box-shadow:none}
+.poster-generator-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(280px,1.1fr);gap:16px;align-items:start}
+.poster-generator-preview{position:sticky;top:0}
+.poster-generator-preview img{display:block;width:100%;border-radius:12px;background:#E6F4F0;box-shadow:var(--sh-1)}
+.poster-tip{font-size:11px;line-height:1.65;color:var(--muted);margin-top:9px;padding:9px 11px;border-radius:10px;background:var(--primary-tint)}
+.mobile-activity-cover{border-radius:var(--r-card);overflow:hidden;margin-bottom:12px;box-shadow:var(--sh-1)}
+.mobile-activity-cover img{display:block;width:100%;aspect-ratio:16/8.7;object-fit:cover}
+.mobile-poster-button{margin-top:12px}
+.ranking-county-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ranking-county-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#FAFCFB}
+.ranking-county-card b{font-size:12px}
+.ranking-county-card .money{font-size:12px;white-space:nowrap}
+.approval-result-banner{display:flex;align-items:center;gap:11px;margin:13px 0;padding:13px 14px;border:1px solid #A7E0D4;border-radius:var(--r-card);background:linear-gradient(135deg,#EAF9F5,#F8FFFD);color:var(--primary-deep);cursor:pointer;box-shadow:var(--sh-1)}
+.approval-result-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#D5F3EB;font-size:19px;flex:none}
+.approval-result-banner span{font-size:11px;white-space:nowrap}
+.notification-item .li-t{align-items:center;gap:8px}
+.notification-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:var(--primary-tint);font-size:15px;flex:none}
+.notification-approval{border-color:#A7E0D4;background:linear-gradient(135deg,#F3FCF9,#fff)}
+.notification-approval .notification-icon{background:#D5F3EB}
+.account-context{display:flex;align-items:center;gap:11px;margin:10px 14px 0;padding:11px 12px;border:1px solid var(--line);border-radius:var(--r-card);background:linear-gradient(135deg,#F2FBF8,#FFFFFF);box-shadow:var(--sh-1);position:relative;z-index:3}
+.account-context b{display:block;font-size:13px;line-height:1.35}
+.account-context-icon,.store-account-icon{width:38px;height:38px;border-radius:12px;background:var(--primary-tint);display:grid;place-items:center;font-size:19px;flex:none}
+.empty-account{border-color:#E8D7A7;background:linear-gradient(135deg,#FFF9E9,#fff)}
+.account-switch-list{display:grid;gap:9px}
+.account-switch-item{display:flex;align-items:center;width:100%;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.account-switch-item.on{border-color:var(--primary);background:var(--primary-tint)}
+.account-switch-item small{display:block;color:var(--muted);margin-top:2px}
+.hero-account-title{font-size:20px;font-weight:700;margin-top:2px;line-height:1.25;overflow-wrap:anywhere}
+.hero-actions{gap:8px;flex:none}
+.customer-switch-trigger{height:40px;padding:0 11px;border:1px solid rgba(255,255,255,.26);border-radius:12px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;gap:7px;font:600 12px/1 inherit;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.customer-switch-trigger:hover,.customer-switch-trigger[aria-expanded="true"]{background:rgba(255,255,255,.24);transform:translateY(-1px)}
+.customer-switch-trigger b{font-size:13px;line-height:1;opacity:.9;transform:translateY(-1px)}
+.customer-switch-popover{position:fixed;inset:auto;margin:0;width:min(320px,calc(100vw - 20px));max-height:min(70vh,520px);overflow:auto;padding:9px;border:1px solid #DCE7E4;border-radius:16px;background:#fff;color:var(--text);box-shadow:0 20px 50px rgba(8,46,42,.25);z-index:1200}
+.customer-switch-popover:not(:popover-open):not(.open){display:none}
+.customer-switch-popover.open{display:block}
+.customer-switch-popover::backdrop{background:transparent}
+.customer-switch-title{padding:6px 8px 9px;border-bottom:1px solid var(--line)}
+.customer-switch-title b{display:block;font-size:14px}
+.customer-switch-title span{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+.customer-switch-list{display:grid;gap:6px;padding:8px 0}
+.customer-switch-option{display:flex;align-items:center;width:100%;gap:10px;padding:10px;border:1px solid transparent;border-radius:12px;background:transparent;text-align:left;color:var(--text);cursor:pointer}
+.customer-switch-option:hover{background:#F2F8F6}
+.customer-switch-option.on{border-color:var(--primary-soft);background:var(--primary-tint)}
+.customer-switch-option-icon{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:#EAF5F2;font-size:17px}
+.customer-switch-option b{display:block;font-size:12px;line-height:1.35}
+.customer-switch-option small{display:block;color:var(--muted);font-size:10px;margin-top:2px;line-height:1.4}
+.customer-switch-check{flex:none;font-size:10px;font-weight:700;color:var(--primary);padding:3px 7px;border-radius:999px;background:#E3F2EE}
+.customer-switch-empty{padding:20px 10px;text-align:center;color:var(--muted);font-size:11px}
+.customer-switch-register{width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:10px 4px 5px;color:var(--primary);font:600 12px/1.4 inherit;cursor:pointer}
+.store-account-card{padding:14px;margin-bottom:11px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sh-1)}
+.store-account-card.on{border-color:var(--primary);background:linear-gradient(135deg,#F0FBF7,#fff)}
+.store-account-head{display:flex;align-items:center;gap:10px}
+.store-account-info{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.account-order-target{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:11px;background:var(--primary-tint);color:var(--primary-deep)}
+.account-order-target span{font-size:11px;color:var(--muted)}
+.salesman-context{border-color:#B7D9D1;background:linear-gradient(135deg,#EAF7F3,#FFFFFF)}
+.salesman-view-item{border-color:#B7D9D1;background:linear-gradient(135deg,#F0FBF7,#fff)}
+.salesman-overview{margin:14px 0;padding:15px;border-radius:var(--r-card);background:linear-gradient(145deg,#0F766E,#0B5D57);color:#fff;box-shadow:var(--sh-2)}
+.salesman-overview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.salesman-overview-head h3{font-size:16px;margin-top:3px}
+.salesman-overview .small{color:rgba(255,255,255,.78)}
+.salesman-overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.salesman-overview-grid>div{padding:10px;border-radius:11px;background:rgba(255,255,255,.12)}
+.salesman-overview-grid span,.salesman-overview-grid small{display:block;font-size:10px;color:rgba(255,255,255,.72)}
+.salesman-overview-grid b{display:block;font-size:19px;margin:3px 0}
+.todo-ticker{display:flex;align-items:center;gap:12px;height:48px;margin-bottom:19px;padding:0 14px;border-radius:13px;background:linear-gradient(90deg,#0C4F4A,#0F766E);color:#fff;box-shadow:0 8px 24px rgba(15,118,110,.16);overflow:hidden}
+.todo-ticker-label{display:flex;align-items:center;gap:7px;flex:none;padding-right:13px;border-right:1px solid rgba(255,255,255,.24);font-size:12px;font-weight:700;letter-spacing:.5px}
+.todo-ticker-label .dot{background:#F5D87C}
+.todo-ticker-viewport{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.todo-ticker-track{display:flex;width:max-content;animation:todo-ticker-scroll 28s linear infinite;will-change:transform}
+.todo-ticker:hover .todo-ticker-track,.todo-ticker:focus-within .todo-ticker-track,.todo-ticker.paused .todo-ticker-track{animation-play-state:paused}
+.todo-ticker-group{display:flex;align-items:center;gap:34px;min-width:900px;padding-right:34px;white-space:nowrap}
+.todo-ticker-item{display:inline-flex;align-items:center;border:0;background:transparent;padding:5px 8px;margin:-5px 0;border-radius:7px;font-size:12px;color:rgba(255,255,255,.92);cursor:pointer;transition:background .18s ease,color .18s ease}
+.todo-ticker-item:hover,.todo-ticker-item:focus-visible{background:rgba(255,255,255,.14);color:#fff;outline:none}
+.todo-ticker-item i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#F5D87C;margin-right:8px;vertical-align:1px}
+.todo-ticker-item b{display:inline-block;min-width:18px;color:#FFF0B9;font-size:13px}
+.todo-ticker-total{flex:none;font-size:11px;color:rgba(255,255,255,.76)}
+.ticker-pause-btn{flex:none;height:28px;padding:0 10px;border-radius:8px;font-size:10px;font-weight:750;white-space:nowrap;transition:all var(--t2)}
+.todo-ticker .ticker-pause-btn{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26)}
+.todo-ticker .ticker-pause-btn:hover{background:rgba(255,255,255,.22)}
+.order-reminder-ticker .ticker-pause-btn{color:var(--primary-deep);background:#fff;border:1px solid var(--line-strong);margin:0 10px}
+.order-reminder-ticker .ticker-pause-btn:hover{background:var(--primary-tint);border-color:var(--primary-soft)}
+@keyframes todo-ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- 客户资质资料包 ---------- */
+.qualification-uploader,.qualification-document-panel{margin-top:12px;padding:15px;border:1px solid var(--line);border-radius:var(--r-panel);background:linear-gradient(145deg,#FBFFFE,#FFF);box-shadow:var(--sh-1)}
+.qualification-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.qualification-title b{font-size:14px;color:var(--primary-deep)}
+.qualification-upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qualification-upload-card{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;min-width:0}
+.qualification-upload-card .req{color:var(--err);margin-left:3px}
+.qualification-upload-card .badge{margin-left:6px;vertical-align:1px}
+.qdoc-current{display:flex;align-items:center;gap:6px;min-height:25px;margin-top:8px;font-size:11px;color:var(--muted)}
+.qdoc-file{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.qdoc-pick{display:flex;align-items:center;justify-content:center;min-height:34px;margin-top:7px;border:1px dashed var(--primary-soft);border-radius:9px;background:var(--primary-tint);color:var(--primary);font-size:11px;font-weight:700;cursor:pointer}
+.qdoc-pick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.qdoc-pick:hover{border-color:var(--primary);background:#DDF4EF}
+.qdoc-state{margin-top:5px;min-height:16px;word-break:break-all}
+.qualification-doc-list{display:flex;flex-direction:column;gap:8px}
+.qualification-doc-row{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.qualification-doc-row.missing{border-style:dashed;background:var(--warn-bg)}
+.qualification-doc-row .badge{margin-left:6px}
+.qdoc-icon{width:34px;height:38px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--primary-tint);color:var(--primary);font-size:10px;font-weight:800}
+.qualification-doc-row.missing .qdoc-icon{background:#fff;color:var(--warn)}
+.role-permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.role-permission-row{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-variant)}
+label.role-permission-row{cursor:pointer;transition:border-color var(--t2),background var(--t2)}
+label.role-permission-row:hover{border-color:var(--primary-soft);background:var(--primary-tint)}
+.role-permission-row input{margin-top:3px;accent-color:var(--primary)}
+.role-permission-row>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.role-permission-row b{font-size:12px}
+.role-permission-row small{font-size:10px;line-height:1.5;color:var(--muted)}
+.product-import-guide{display:flex;flex-direction:column;gap:10px}
+.product-import-step{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface-variant)}
+.product-import-step>span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--primary);color:#fff;font-size:12px;font-weight:800}
+.product-import-step>div{flex:1;min-width:0}
+.product-import-step b{font-size:12px}
+.product-import-step p{margin-top:3px;color:var(--muted);font-size:10px;line-height:1.5}
+.product-import-preview{min-height:180px;max-height:390px;overflow:auto;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.product-import-errors{padding:12px;border:1px solid #F0C9C4;border-radius:9px;background:var(--err-bg);color:var(--err);font-size:12px}
+.product-import-errors ul{margin:8px 0 0 18px;line-height:1.8}
+.camera-upload-actions{display:flex;gap:8px;flex-wrap:wrap}
+.product-editor-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.product-scan-card{border-color:#B9E3DA;background:linear-gradient(150deg,#F5FFFC,#FFF)}
+.product-scan-icon{width:72px;height:72px;margin:0 auto;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#D8F4ED,#BFE8DF);font-size:31px;box-shadow:0 9px 24px rgba(15,118,110,.12)}
+.product-scan-status{padding:9px 10px;border-radius:8px;background:var(--primary-tint);color:var(--primary);font-weight:600;line-height:1.6}
+.product-scan-result{padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.product-scan-result details{margin-top:8px}
+.product-scan-result summary{cursor:pointer;font-size:10px;color:var(--primary);font-weight:700}
+.product-scan-result pre{margin-top:7px;max-height:150px;overflow:auto;white-space:pre-wrap;font:10px/1.6 var(--ff);color:var(--muted);background:var(--bg);padding:8px;border-radius:7px}
+.qualification-doc-row.previewable{cursor:zoom-in;transition:border-color var(--t2),box-shadow var(--t2),transform var(--t2)}
+.qualification-doc-row.previewable:hover,.qualification-doc-row.previewable:focus-visible{border-color:var(--primary-soft);box-shadow:var(--sh-1);transform:translateY(-1px);outline:none}
+.qualification-doc-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qualification-doc-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;box-shadow:var(--sh-1)}
+.qualification-doc-card.previewable{cursor:zoom-in;transition:transform var(--t2) var(--spring),box-shadow var(--t2),border-color var(--t2)}
+.qualification-doc-card.previewable:hover,.qualification-doc-card.previewable:focus-visible{transform:translateY(-2px);border-color:var(--primary-soft);box-shadow:var(--sh-2);outline:none}
+.qualification-doc-card.missing{background:var(--warn-bg);border-style:dashed}
+.qualification-doc-media{position:relative;width:100%;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#EEF4F3,#E4ECEA)}
+.qualification-doc-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.qualification-doc-card.previewable:hover .qualification-doc-media img{transform:scale(1.025)}
+.qdoc-image-fallback{display:none;position:absolute;inset:0;place-items:center;background:var(--bg);color:var(--muted);font-size:11px}
+.qdoc-zoom-hint{position:absolute;right:8px;bottom:8px;padding:3px 7px;border-radius:6px;background:rgba(19,78,74,.82);color:#fff;font-size:9px;font-weight:700;backdrop-filter:blur(5px)}
+.qdoc-pdf-cover,.qdoc-missing-cover{width:74px;height:88px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#fff;color:var(--err);box-shadow:0 4px 16px rgba(15,38,42,.12);font-weight:800}
+.qdoc-pdf-cover small{font-size:9px;color:var(--muted);font-weight:500}
+.qdoc-missing-cover{background:#FFF;color:var(--warn);font-size:22px}
+.qualification-doc-name{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;padding:10px 11px 3px}
+.qualification-doc-name b{font-size:12px;line-height:1.45}
+.qualification-doc-name .badge{flex:none}
+.qualification-doc-desc{padding:0 11px 9px;min-height:31px;color:var(--muted);font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.qualification-doc-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 10px 10px;margin-top:auto}
+.qualification-doc-actions .btn{min-width:48px}
+.document-preview-modal{width:min(1100px,96vw)}
+.document-preview-toolbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0 10px;flex-wrap:wrap}
+.document-zoom-label{min-width:52px;text-align:center;font-size:12px;font-weight:700;color:var(--primary)}
+.document-preview-stage{width:100%;height:min(72vh,760px);overflow:auto;border-radius:10px;background:#E9EFEE;display:flex;align-items:flex-start;justify-content:center;padding:12px}
+.document-preview-stage img{display:block;max-width:100%;height:auto;transform-origin:top center;transition:transform .18s ease;background:#fff;box-shadow:0 5px 24px rgba(15,38,42,.14)}
+.document-preview-stage.pdf{display:block;padding:0;background:#F3F5F5}
+.document-preview-stage iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+
+@media(max-width:900px){
+  .activity-admin-grid,.activity-detail-grid,.activity-editor-grid,.poster-generator-grid,.logistics-grid,.product-upload-grid{grid-template-columns:1fr}
+  .activity-preview-card,.poster-generator-preview{position:static}
+  .qualification-upload-grid{grid-template-columns:1fr}
+  .qualification-doc-gallery{grid-template-columns:1fr}
+  .role-permission-grid{grid-template-columns:1fr}
+  .document-preview-stage{height:min(68vh,620px)}
+}
+@media(max-width:600px){
+  .activity-kpis{grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .activity-kpi{padding:11px 10px}
+  .activity-kpi b{font-size:19px}
+  .logistics-kpis{grid-template-columns:1fr;gap:8px}
+  .poster-generator-grid{display:block}
+  .poster-generator-preview{margin-top:8px}
+  .ranking-county-grid{grid-template-columns:1fr}
+  .qualification-doc-media{aspect-ratio:auto;height:180px}
+}
+
+@media(max-width:480px){
+  .admin-mobile-app .modal.modal-wide{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+  .admin-mobile-app .modal-head{padding:12px 13px}
+  .admin-mobile-app .modal-body{padding:12px}
+  .admin-mobile-app .modal-foot{padding:10px 12px;gap:7px}
+  .admin-mobile-app .modal-foot .btn{flex-basis:calc(50% - 4px);padding-left:8px;padding-right:8px}
+  .admin-mobile-app .modal-foot .btn.primary{flex-basis:100%}
+}
+
+/* ---------- Enter animations ---------- */
+.enter{opacity:0;transform:translateY(10px);animation:rise var(--t4) var(--decel) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:50ms}.d2{animation-delay:100ms}.d3{animation-delay:150ms}
+.d4{animation-delay:200ms}.d5{animation-delay:250ms}.d6{animation-delay:300ms}
+.count-flash{animation:flash var(--t6) var(--standard)}
+@keyframes flash{0%{background:var(--accent-soft)}100%{background:transparent}}
+.confetti i{position:absolute;width:8px;height:12px;top:-20px;opacity:0;animation:fall var(--dur) linear var(--delay) forwards;z-index:9998;pointer-events:none}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+
+/* ---------- Mobile shell ---------- */
+.mobile-shell{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(15,38,42,.1)}
+.mobile-scroll{padding-bottom:132px;min-height:calc(100vh - 120px)}
+.mobile-shell.has-reminders .mobile-scroll{padding-bottom:210px}
+.orders-page .page-head{padding:0 14px}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:62px;background:var(--surface);
+  border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;z-index:100;padding-bottom:4px}
+.salesman-reminder-dock{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);width:100%;max-width:430px;height:72px;
+  z-index:99;display:flex;background:rgba(255,255,255,.98);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,58,54,.08);overflow:hidden}
+.salesman-reminder-content{flex:1;min-width:0;display:flex;flex-direction:column}
+.salesman-reminder-row{height:36px;min-width:0;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.salesman-reminder-row:last-child{border-bottom:0}
+.salesman-reminder-label{width:86px;height:100%;flex:none;display:flex;align-items:center;padding:0 9px;font-size:9.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.salesman-reminder-row.visit .salesman-reminder-label{color:#9A3412;background:#FFF3E8}
+.salesman-reminder-row.meeting .salesman-reminder-label{color:var(--primary-deep);background:var(--primary-tint)}
+.salesman-reminder-viewport{flex:1;min-width:0;height:100%;overflow:hidden;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.salesman-reminder-track{display:flex;align-items:center;width:max-content;min-width:100%;height:100%}
+.salesman-reminder-track.scrolling{animation:salesman-reminder-scroll 30s linear infinite;will-change:transform}
+.salesman-reminder-dock:hover .salesman-reminder-track.scrolling,.salesman-reminder-dock.paused .salesman-reminder-track.scrolling{animation-play-state:paused}
+.salesman-reminder-item{height:100%;display:inline-flex;align-items:center;padding:0 18px;border:0;border-right:1px solid var(--line);background:transparent;
+  font-size:10.5px;color:var(--text);white-space:nowrap;transition:background var(--t1),color var(--t1)}
+.salesman-reminder-item:hover{background:var(--bg)}
+.salesman-reminder-item.visit.overdue{color:var(--err);font-weight:700}
+.salesman-reminder-item.meeting{color:var(--primary-deep)}
+.salesman-reminder-empty{padding:0 12px;font-size:10px;color:var(--muted);white-space:nowrap}
+.salesman-reminder-pause{width:36px;flex:none;border-left:1px solid var(--line);font-size:11px;font-weight:800;color:var(--primary-deep);background:var(--surface)}
+.salesman-reminder-pause:hover{background:var(--primary-tint)}
+.mobile-shell.has-reminders .cartbar{bottom:138px}
+@keyframes salesman-reminder-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tabbar .tb{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:10px;cursor:pointer;
+  width:20%;transition:color var(--t2)}
+.tabbar .tb svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;transition:transform var(--t2) var(--spring)}
+.tabbar .tb:hover{color:var(--primary)}
+.tabbar .tb:hover svg{transform:translateY(-2px) scale(1.08)}
+.tabbar .tb.on{color:var(--primary);font-weight:700}
+.appbar{position:sticky;top:0;z-index:90;background:var(--surface);border-bottom:1px solid var(--line);
+  min-height:52px;display:flex;align-items:center;gap:10px;padding:0 14px}
+.appbar .back{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;transition:all var(--t2)}
+.appbar .back:hover{background:var(--primary-tint)}
+.appbar .back svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:2}
+.appbar h2{font-size:15px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appbar .act{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--primary);font-size:13px;transition:all var(--t2)}
+.appbar .act:hover{background:var(--primary-tint)}
+
+/* ---------- Admin shell ---------- */
+.admin-shell{display:flex;min-height:100vh}
+.sidebar{width:226px;flex:none;background:linear-gradient(170deg,var(--primary-dark),var(--primary-deep) 60%,#123B39);
+  color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:50}
+.brand{height:62px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.09);cursor:pointer}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent-soft),var(--accent));
+  display:grid;place-items:center;color:var(--primary-deep);font-weight:800;font-size:14px}
+.brand b{font-size:14px;display:block}
+.brand small{display:block;font-size:9px;opacity:.55}
+.side-nav{flex:1;overflow-y:auto;padding:12px 10px;scrollbar-width:none}
+.side-nav::-webkit-scrollbar{display:none}
+.nav-grp{font-size:10px;opacity:.45;padding:12px 12px 6px;letter-spacing:.08em}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:12px;color:rgba(255,255,255,.72);
+  cursor:pointer;position:relative;margin-bottom:2px;transition:all var(--t2) var(--standard)}
+.nav-item::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%) scaleY(0);width:3px;height:18px;
+  border-radius:0 3px 3px 0;background:var(--accent);transition:transform var(--t2) var(--spring)}
+.nav-item:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(3px)}
+.nav-item:hover::before,.nav-item.on::before{transform:translateY(-50%) scaleY(1)}
+.nav-item.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.nav-item .ic{width:16px;height:16px;flex:none;opacity:.9}
+.nav-item .cnt{margin-left:auto;background:var(--accent);color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:8px;
+  display:grid;place-items:center;padding:0 4px;font-weight:700}
+.side-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.09);display:flex;align-items:center;gap:9px;cursor:pointer}
+.side-foot .av{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:11px;font-weight:700}
+.side-foot b{font-size:11px;display:block}.side-foot small{font-size:9px;opacity:.55}
+.admin-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:62px;flex:none;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;
+  gap:14px;padding:0 24px;position:sticky;top:0;z-index:40}
+.topbar .menu-toggle{display:none}
+.admin-content{flex:1;padding:22px 24px 82px;overflow:auto;max-width:1500px;width:100%}
+.order-workflow-pending .order-no,.order-workflow-pending .order-state{color:var(--err)!important}
+.order-workflow-done .order-no,.order-workflow-done .order-state{color:var(--ok)!important}
+.order-reminder-ticker{position:fixed;left:226px;right:0;bottom:0;height:42px;z-index:65;background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(16,58,54,.08);display:flex;align-items:center;overflow:hidden}
+.order-reminder-label{height:100%;flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;background:var(--primary-deep);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em}
+.order-reminder-label .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(201,168,76,.16)}
+.order-reminder-viewport{flex:1;min-width:0;overflow:hidden;height:100%;display:flex;align-items:center}
+.order-reminder-track{display:flex;align-items:center;width:max-content;min-width:400%;animation:orderReminderScroll 34s linear infinite;will-change:transform}
+.order-reminder-ticker:hover .order-reminder-track,.order-reminder-ticker.paused .order-reminder-track{animation-play-state:paused}
+.order-reminder-item{border:0;background:transparent;font:inherit;font-size:11px;padding:0 24px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:41px;border-right:1px solid var(--line)}
+.order-reminder-item b{font-weight:800;letter-spacing:.01em}
+.order-reminder-item.pending,.order-reminder-item.pending b{color:var(--err)}
+.order-reminder-item.shipped,.order-reminder-item.shipped b{color:var(--ok)}
+.order-reminder-count{flex:none;padding:0 14px;font-size:10px;color:var(--muted);white-space:nowrap}
+@keyframes orderReminderScroll{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:860px){
+  .sidebar{position:fixed;left:-240px;transition:left var(--t3) var(--standard);box-shadow:var(--sh-3)}
+  .sidebar.open{left:0}
+  .topbar .menu-toggle{display:grid}
+  .admin-content{padding:16px}
+  .order-reminder-ticker{left:0}
+  .grid.c4{grid-template-columns:repeat(2,1fr)}
+  .grid.c3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .page-head h1{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .todo-ticker-track{animation:none!important;transform:none!important}
+}
+
+/* 登录页（三端共用，内联到各端后均生效） */
+.login-wrap{min-height:100vh;min-height:100dvh;background:linear-gradient(160deg,#0F766E,#134E4A 60%,#0E4743);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;color:#fff}
+.login-card{width:100%;max-width:390px;background:var(--surface);color:var(--text);border-radius:20px;padding:26px 22px;box-shadow:var(--sh-3)}
+.seg{display:flex;background:var(--bg);border-radius:var(--r-btn);padding:3px;margin-bottom:18px}
+.seg button{flex:1;padding:9px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted);transition:all var(--t2)}
+.seg button.on{background:var(--surface);color:var(--primary);box-shadow:var(--sh-1)}
+
+/* 开关组件（设置页通用） */
+.switch{position:relative;display:inline-block;width:42px;height:24px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch .slider{position:absolute;inset:0;background:var(--line-strong);border-radius:12px;cursor:pointer;transition:background var(--t2)}
+.switch .slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform var(--t2) var(--spring);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.switch input:checked + .slider{background:var(--primary)}
+.switch input:checked + .slider::before{transform:translateX(18px)}
+.no-motion *, .no-motion *::before, .no-motion *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+
+/* ---------- Reusable vertical bar chart ---------- */
+.ui-bar-chart{display:flex;align-items:flex-end;gap:8px;min-height:180px;padding:26px 4px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.ui-bar-chart .bc-col{flex:1;min-width:26px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.ui-bar-chart .bc-bar{width:100%;max-width:38px;min-height:3px;border-radius:6px 6px 2px 2px;
+  background:linear-gradient(180deg,#2DD4BF,#0F766E);box-shadow:0 4px 12px rgba(15,118,110,.2);position:relative;
+  transition:height .7s cubic-bezier(.2,.8,.2,1),filter .2s;cursor:default}
+.ui-bar-chart .bc-bar:hover{filter:brightness(1.12) saturate(1.1)}
+.ui-bar-chart .bc-bar::after{content:attr(data-value);position:absolute;left:50%;top:-22px;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;color:var(--muted);font-weight:600}
+.ui-bar-chart .bc-label{font-size:10px;color:var(--muted);white-space:nowrap}
+.ui-bar-chart .bc-bar.accent{background:linear-gradient(180deg,#E8CB72,#C9A84C);box-shadow:0 4px 12px rgba(201,168,76,.2)}
+.bar-chart-note{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:11px;color:var(--muted)}
+
+/* ---------- Gift image cards ---------- */
+.gift-media{width:56px;height:56px;flex:none;border-radius:14px;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(145deg,#fff7df,#f5e6b8);border:1px solid rgba(201,168,76,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.gift-media img{width:100%;height:100%;object-fit:cover;display:block}
+.gift-media .gift-emoji{font-size:30px;line-height:1;transform:translateY(-1px)}
+.gift-thumb{width:52px;height:52px}
+.gift-row-main{display:flex;align-items:center;gap:11px;min-width:0}
+.gift-row-copy{min-width:0}
+.gift-row-copy b{overflow-wrap:anywhere}
+.gift-hero{width:132px;height:132px;margin:0 auto 14px;border-radius:24px}
+.gift-hero .gift-emoji{font-size:70px}
+.gift-plaza-image{width:100%;height:100%;border-radius:inherit}
+.gift-plaza-image .gift-emoji{font-size:54px}
+
+/* ---------- Mobile realtime todo marquee ---------- */
+.mobile-todo-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.mobile-todo-head .sec-t{margin-bottom:0}
+.mobile-todo-marquee{overflow:hidden;border-radius:16px;background:linear-gradient(110deg,#0C4F4A,#0F766E 58%,#157A70);
+  box-shadow:0 10px 24px rgba(15,118,110,.18);padding:9px 0;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.mobile-todo-track{display:flex;width:max-content;animation:mobile-todo-scroll 24s linear infinite;will-change:transform}
+.mobile-todo-marquee:hover .mobile-todo-track,
+.mobile-todo-marquee:focus-within .mobile-todo-track{animation-play-state:paused}
+.mobile-todo-group{display:flex;align-items:center;gap:8px;padding-right:8px}
+.mobile-todo-chip{display:inline-flex;align-items:center;gap:7px;flex:none;border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;background:rgba(255,255,255,.12);color:#fff;padding:8px 10px;font:inherit;font-size:11px;white-space:nowrap;cursor:pointer}
+.mobile-todo-chip:active,.mobile-todo-chip:focus-visible{background:rgba(255,255,255,.23);outline:none}
+.mobile-todo-chip .badge{color:#5D4515;background:#FFF0B9;border-color:transparent}
+.mobile-todo-name{font-weight:650}
+@keyframes mobile-todo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mobile-todo-track{animation:none}.mobile-todo-marquee{overflow-x:auto;mask-image:none}}
+
+</style>
+<style>
+body{background:linear-gradient(140deg,#E8F1F0,#F4F7F8 45%,#FBF6EA);min-height:100vh;padding:40px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+.hd{text-align:center;margin-bottom:38px}
+.hd .logo{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#F5E6B8,#C9A84C);display:grid;place-items:center;margin:0 auto 16px;color:#134E4A;font-size:24px;font-weight:800;box-shadow:0 12px 30px rgba(160,126,40,.25)}
+.hd h1{font-size:30px;letter-spacing:-.03em}
+.hd p{color:var(--muted);margin-top:8px;font-size:13px}
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;box-shadow:var(--sh-1);transition:all var(--t2) var(--spring);position:relative;overflow:hidden;display:block}
+.entry::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(204,251,241,.5) 48%,transparent 70%);transform:translateX(-130%);transition:transform 700ms var(--standard)}
+.entry:hover{transform:translateY(-6px);box-shadow:var(--sh-2);border-color:var(--primary-soft)}
+.entry:hover::before{transform:translateX(130%)}
+.entry .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:25px;margin-bottom:18px}
+.entry h3{font-size:17px;margin-bottom:8px}
+.entry p{font-size:12px;color:var(--muted);line-height:1.7;min-height:60px}
+.entry .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.entry .go{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--primary);font-size:12px;font-weight:700}
+.foot{margin-top:28px;text-align:center;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:800px){.entries{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="logo">海</div>
+    <h1>海涛团队订货系统</h1>
+    <p>基于县区经理端 SOP 与管理端 SOP 开发 · 三端完整功能 · 3~4 级页面可用</p>
+  </div>
+
+  <div class="entries">
+    <a class="entry" href="salesman/index.html">
+      <div class="ic" style="background:#E6F5F2">📱</div>
+      <h3>县区经理端 · 移动端</h3>
+      <p>县区经理与药店客户共用的移动 PWA。注册审核、客户资质、购物广场、购物车、采购单、三种支付、业绩排名、会议提醒、活动政策、会员积分广场与兑换。</p>
+      <div class="tags"><span class="badge ok">免验证码注册</span><span class="badge gold">1元=1分</span><span class="badge info">购物车飞入</span></div>
+      <div class="go">进入县区经理端 →</div>
+    </a>
+
+    <a class="entry" href="admin-mobile/index.html">
+      <div class="ic" style="background:#FBF3DF">✅</div>
+      <h3>管理端 · 手机版</h3>
+      <p>面向管理员的审批工作台。注册审核、客户账号审核、资质审核、采购单审核、账户支付确认、药品与活动配置、积分兑换广场、业绩排名与会议提醒。</p>
+      <div class="tags"><span class="badge warn">待办审批</span><span class="badge ok">移动审批</span><span class="badge info">配置同步</span></div>
+      <div class="go">进入管理端手机版 →</div>
+    </a>
+
+    <a class="entry" href="admin-pc/index.html">
+      <div class="ic" style="background:#E8F0FC">🖥️</div>
+      <h3>管理端 · PC 控制台</h3>
+      <p>完整后台控制台。22 个一级导航、各级 3~4 级页面：组织审核、业务管理、财务支付、会员积分、业绩协同、审计日志，含全局搜索与数据看板。</p>
+      <div class="tags"><span class="badge ok">22 个导航</span><span class="badge gold">数据可视化</span><span class="badge info">全量审计</span></div>
+      <div class="go">进入 PC 控制台 →</div>
+    </a>
+  </div>
+
+  <div class="foot">
+    三端共享 localStorage 数据层，业务数据互通：县区经理提交采购单 → 管理端审核 → 支付 → 积分自动入账 → 积分广场兑换 → 管理端履约。<br>
+    请使用管理员分配的账号和访问口令登录，系统不再提供固定管理员入口。<br>
+  </div>
+</div>
+<!-- ===[INLINED STORE.JS]=== -->
+<script>
+/* ============================================================
+   海涛团队订货系统 · 共享数据层（localStorage 持久化）
+   覆盖 SOP 全部实体：账号/审核/客户/资质/药品/活动/购物车/订单/
+   支付/排名/会议/通知/积分/兑换/审计/任务拜访
+   ============================================================ */
+(function (global) {
+  'use strict';
+  var KEY = 'hr-med-store-v1';
+
+  function uid(prefix) { return (prefix || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function today(offset) {
+    var d = new Date();
+    if (offset) d.setDate(d.getDate() + offset);
+    return d.toISOString().slice(0, 10);
+  }
+  function splitDateTime(value) {
+    var match = /^(\d{4}-\d{2}-\d{2})(?:[T\s]+(\d{2}:\d{2}))?/.exec(String(value || '').trim());
+    return {
+      date: match ? match[1] : today(),
+      time: match && match[2] ? match[2] : '15:00'
+    };
+  }
+  function timeSelectOptions(value) {
+    var options = [];
+    for (var hour = 0; hour < 24; hour++) {
+      options.push((hour < 10 ? '0' : '') + hour + ':00');
+      options.push((hour < 10 ? '0' : '') + hour + ':30');
+    }
+    var selected = String(value || '').slice(0, 5);
+    if (/^\d{2}:\d{2}$/.test(selected) && options.indexOf(selected) < 0) {
+      options.push(selected);
+      options.sort();
+    }
+    return options;
+  }
+  function money(n) { return '¥' + Number(n || 0).toFixed(2); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  var COUNTY_DEFS = [
+    { name: '承德市', code: '130800', level: '市', group: '市区', sort: 0, status: 'ACTIVE' },
+    { name: '双桥区', code: '130802', level: '区', group: '市区', sort: 1, status: 'ACTIVE' },
+    { name: '双滦区', code: '130803', level: '区', group: '市区', sort: 2, status: 'ACTIVE' },
+    { name: '鹰手营子矿区', code: '130804', level: '区', group: '市区', sort: 3, status: 'ACTIVE' },
+    { name: '承德县', code: '130821', level: '县', group: '县', sort: 4, status: 'ACTIVE' },
+    { name: '兴隆县', code: '130822', level: '县', group: '县', sort: 5, status: 'ACTIVE' },
+    { name: '滦平县', code: '130824', level: '县', group: '县', sort: 6, status: 'ACTIVE' },
+    { name: '隆化县', code: '130825', level: '县', group: '县', sort: 7, status: 'ACTIVE' },
+    { name: '丰宁满族自治县', code: '130826', level: '自治县', group: '自治县', sort: 8, status: 'ACTIVE' },
+    { name: '宽城满族自治县', code: '130827', level: '自治县', group: '自治县', sort: 9, status: 'ACTIVE' },
+    { name: '围场满族蒙古族自治县', code: '130828', level: '自治县', group: '自治县', sort: 10, status: 'ACTIVE' },
+    { name: '平泉市', code: '130881', level: '县级市', group: '县级市', sort: 11, status: 'ACTIVE' }
+  ];
+  var CHENGDE_AREAS = COUNTY_DEFS.filter(function (item) { return item.name !== '承德市'; }).map(function (item) { return item.name; });
+  var COUNTIES = COUNTY_DEFS.map(function (item) { return item.name; });
+  var REGIONS = [{ name: '承德地区', areas: CHENGDE_AREAS.slice() }];
+  var PRODUCT_CATEGORIES = ['抗微生物药（抗生素）', '解热镇痛抗炎药', '心血管系统用药', '消化系统用药', '降血糖药（内分泌系统用药）', '营养补充药', '中成药'];
+  var REGION_ALIASES = {
+    '承德市': '承德地区', '济南市': '承德地区', '石家庄市': '承德地区',
+    '北京市': '承德地区', '天津市': '承德地区',
+    '丰宁县': '承德地区', '宽城县': '承德地区', '围场县': '承德地区', '平泉县': '承德地区'
+  };
+  var PRODUCT_SEED = [
+    { name: '连花清瘟胶囊', spec: '0.35g×24粒/盒', origin: '河北·石家庄', maker: '石家庄以岭药业', price: 22.00, memberPrice: 18.50, stock: 486, cat: '中成药', rx: false, img: 'A' },
+    { name: '阿莫西林胶囊', spec: '0.25g×36粒/盒', origin: '山东·济南', maker: '济南永宁制药', price: 12.80, memberPrice: 12.80, stock: 1200, cat: '抗微生物药（抗生素）', rx: true, img: 'B' },
+    { name: '复方丹参滴丸', spec: '27mg×180丸/瓶', origin: '天津·滨海', maker: '天津天士力', price: 42.00, memberPrice: 36.00, stock: 320, cat: '心血管系统用药', rx: false, img: 'C' },
+    { name: '二甲双胍缓释片', spec: '0.5g×30片/盒', origin: '江苏·连云港', maker: '江苏德源药业', price: 9.60, memberPrice: 9.60, stock: 860, cat: '降血糖药（内分泌系统用药）', rx: true, img: 'D' },
+    { name: '布洛芬缓释胶囊', spec: '0.3g×20粒/盒', origin: '山东·青岛', maker: '青岛黄海制药', price: 15.50, memberPrice: 13.80, stock: 640, cat: '解热镇痛抗炎药', rx: false, img: 'E' },
+    { name: '藿香正气口服液', spec: '10ml×10支/盒', origin: '四川·绵阳', maker: '四川太极集团', price: 18.00, memberPrice: 15.50, stock: 520, cat: '中成药', rx: false, img: 'F' },
+    { name: '头孢克肟分散片', spec: '0.1g×12片/盒', origin: '广东·广州', maker: '广州白云山', price: 28.00, memberPrice: 24.00, stock: 280, cat: '抗微生物药（抗生素）', rx: true, img: 'G' },
+    { name: '硝苯地平控释片', spec: '30mg×7片/盒', origin: '上海·浦东', maker: '上海现代制药', price: 33.00, memberPrice: 29.00, stock: 410, cat: '心血管系统用药', rx: true, img: 'H' },
+    { name: '板蓝根颗粒', spec: '10g×20袋/包', origin: '广东·佛山', maker: '广州白云山', price: 11.80, memberPrice: 10.50, stock: 980, cat: '中成药', rx: false, img: 'I' },
+    { name: '奥美拉唑肠溶胶囊', spec: '20mg×21粒/盒', origin: '山东·烟台', maker: '烟台荣昌制药', price: 19.90, memberPrice: 17.00, stock: 730, cat: '消化系统用药', rx: false, img: 'J' },
+    { name: '甘油果糖氯化钠注射液', spec: '250ml/瓶', origin: '辽宁·大连', maker: '大连天宇药业', price: 26.00, memberPrice: 26.00, stock: 190, cat: '心血管系统用药', rx: true, img: 'K' },
+    { name: '维生素C片', spec: '0.1g×100片/瓶', origin: '山东·济南', maker: '济南永宁制药', price: 6.50, memberPrice: 5.80, stock: 1500, cat: '营养补充药', rx: false, img: 'L' }
+  ];
+  function normalizeProductCategory(value) {
+    var text = String(value == null ? '' : value).trim();
+    var aliases = {
+      '抗微生物药': PRODUCT_CATEGORIES[0], '抗生素': PRODUCT_CATEGORIES[0], '抗菌药': PRODUCT_CATEGORIES[0],
+      '解热镇痛': PRODUCT_CATEGORIES[1], '解热镇痛抗炎': PRODUCT_CATEGORIES[1],
+      '心脑血管': PRODUCT_CATEGORIES[2], '心血管': PRODUCT_CATEGORIES[2], '输液': PRODUCT_CATEGORIES[2],
+      '消化系统': PRODUCT_CATEGORIES[3], '慢病用药': PRODUCT_CATEGORIES[4],
+      '降血糖药': PRODUCT_CATEGORIES[4], '内分泌系统用药': PRODUCT_CATEGORIES[4],
+      '营养补充': PRODUCT_CATEGORIES[5], '中成药': PRODUCT_CATEGORIES[6]
+    };
+    if (PRODUCT_CATEGORIES.indexOf(text) >= 0) return text;
+    if (aliases[text]) return aliases[text];
+    if (/(?:胰岛素|格列|双胍|降糖)/.test(text)) return PRODUCT_CATEGORIES[4];
+    if (/(?:维生素|钙片|营养|氨基酸)/.test(text)) return PRODUCT_CATEGORIES[5];
+    if (/(?:心|血压|血脂|丹参|硝苯)/.test(text)) return PRODUCT_CATEGORIES[2];
+    if (/(?:胃|肠|拉唑|消化)/.test(text)) return PRODUCT_CATEGORIES[3];
+    if (/(?:痛|热|炎|布洛芬)/.test(text)) return PRODUCT_CATEGORIES[1];
+    if (/(?:霉素|西林|头孢|沙星|抗微生物|抗菌)/.test(text)) return PRODUCT_CATEGORIES[0];
+    return PRODUCT_CATEGORIES[6];
+  }
+  var GIFTS = [
+    { name: '恒温保温杯', spec: '500ml 316不锈钢', points: 1000, stock: 45, img: '🎁' },
+    { name: '品牌双肩包', spec: '商务通勤款', points: 2500, stock: 20, img: '🎒' },
+    { name: '精制礼盒套装', spec: '节日定制款', points: 5000, stock: 12, img: '🎀' },
+    { name: '电子血压计', spec: '上臂式全自动', points: 8000, stock: 8, img: '🩺' },
+    { name: '健康体检卡', spec: '三甲医院通用', points: 12000, stock: 6, img: '💳' },
+    { name: '便携按摩仪', spec: '颈椎肩颈两用', points: 3600, stock: 15, img: '💆' }
+  ];
+  var WAREHOUSES = [
+    { id: 'W1', name: '承德中心仓', address: '承德市双桥区物流园', manager: '刘仓管', phone: '138****8101', status: 'ACTIVE' },
+    { id: 'W2', name: '承德双滦仓', address: '承德市双滦区医药产业园', manager: '王仓管', phone: '138****8102', status: 'ACTIVE' },
+    { id: 'W3', name: '承德平泉仓', address: '承德市平泉市医药产业园', manager: '赵仓管', phone: '138****8103', status: 'ACTIVE' }
+  ];
+  var SHIPPERS = [
+    { id: 'S1', name: '顺丰医药', serviceType: '冷链/常温', contact: '顺丰客户经理', phone: '95338', status: 'ACTIVE' },
+    { id: 'S2', name: '京东医药', serviceType: '常温配送', contact: '京东医药客户经理', phone: '950616', status: 'ACTIVE' },
+    { id: 'S3', name: '海涛团队自有配送', serviceType: '区域配送', contact: '配送调度中心', phone: '400-800-1001', status: 'ACTIVE' },
+    { id: 'S4', name: '华北冷链专线', serviceType: '冷链专线', contact: '冷链调度中心', phone: '400-800-1002', status: 'ACTIVE' }
+  ];
+  var PHARMACY_NAMES = ['仁和大药房', '康泰医药连锁', '百姓大药房', '益寿堂药店', '同德堂药房', '国大药房', '漱玉平民大药房', '立健药店', '鑫源药房', '健康人大药房', '百草堂药店', '普惠药房'];
+  var SALESMEN = [
+    { username: 'salesman', name: '张明远', county: '双桥区', team: '承德一部', phone: '138****2019', status: 'ACTIVE', avatar: '张' },
+    { username: 'wangjg', name: '王建国', county: '双桥区', team: '承德一部', phone: '139****3366', status: 'ACTIVE', avatar: '王' },
+    { username: 'chenli', name: '陈丽', county: '双滦区', team: '承德二部', phone: '137****6688', status: 'ACTIVE', avatar: '陈' },
+    { username: 'liuwei', name: '刘伟', county: '承德县', team: '承德二部', phone: '136****1122', status: 'ACTIVE', avatar: '刘' },
+    { username: 'zhaomin', name: '赵敏', county: '鹰手营子矿区', team: '承德三部', phone: '135****7788', status: 'ACTIVE', avatar: '赵' },
+    { username: 'sunhao', name: '孙浩', county: '兴隆县', team: '承德三部', phone: '188****9900', status: 'PENDING', avatar: '孙' }
+  ];
+
+  function seed() {
+    var products = PRODUCT_SEED.map(function (p, i) {
+      return {
+        id: 'P' + (1001 + i), code: 'YP' + String(1001 + i), name: p.name, spec: p.spec, origin: p.origin,
+        maker: p.maker, price: p.price, memberPrice: p.memberPrice, stock: p.stock, cat: p.cat, rx: p.rx,
+        img: p.img, status: i === 10 ? 'OFFLINE' : 'ACTIVE', createdAt: today(-30 + i), warehouse: '承德双滦仓',
+        shipper: '顺丰医药', delivery: '冷链/常温'
+      };
+    });
+
+    var customers = [];
+    var accounts = [];
+    for (var i = 0; i < 12; i++) {
+      var cid = 'C' + (2001 + i);
+      var county = CHENGDE_AREAS[i % CHENGDE_AREAS.length];
+      var owner = SALESMEN[i % 5].username;
+      customers.push({
+        id: cid, name: PHARMACY_NAMES[i], county: county, owner: owner,
+        contact: ['王经理', '李经理', '赵经理', '孙经理', '周经理'][i % 5],
+        phone: '138****' + String(1000 + i * 37).slice(-4),
+        level: ['A', 'B', 'C'][i % 3],
+        licenseStatus: i % 7 === 6 ? 'PENDING' : 'ACTIVE',
+        credit: 5000 + i * 1200,
+        address: '承德市' + county + '迎宾路' + (100 + i) + '号',
+        status: 'ACTIVE', createdAt: today(-90 + i * 3)
+      });
+      accounts.push({
+        id: 'CA' + (3001 + i), customerId: cid, accountNo: 'PH' + String(3001 + i),
+        login: 'pharmacy' + (i + 1),
+        status: i === 11 ? 'PENDING' : (i === 10 ? 'DISABLED' : 'ACTIVE'),
+        points: [12860, 8650, 24300, 4200, 15800, 980, 31200, 6750, 11040, 2890, 46000, 0][i],
+        totalEarned: 0, totalRedeemed: 0, totalReversed: 0,
+        owner: owner, county: county, createdAt: today(-60 + i * 2)
+      });
+    }
+    accounts.forEach(function (a, i) {
+      a.totalEarned = a.points + [1200, 800, 3400, 600, 2100, 300, 5600, 900, 1400, 500, 7200, 0][i];
+      a.totalRedeemed = a.totalEarned - a.points;
+    });
+
+    var licenses = customers.map(function (c, i) {
+      return {
+        id: 'L' + (4001 + i), customerId: c.id, customerName: c.name,
+        type: ['药品经营许可证', 'GSP认证证书', '营业执照'][i % 3],
+        no: '鲁药监' + String(20240001 + i), expire: today(180 + i * 12),
+        files: 2, status: c.licenseStatus, submittedAt: today(-20 + i), reviewedAt: c.licenseStatus === 'ACTIVE' ? today(-18 + i) : null
+      };
+    });
+
+    var promotions = [
+      {
+        id: 'PM1', title: '春季订货会 · 满2000减120', summary: '重点品种联合订货，阶梯满减助力门店备货',
+        description: '春季重点品种联合订货活动，覆盖连花清瘟胶囊、复方丹参滴丸和布洛芬缓释胶囊。活动期间，单张采购单中上述适用药品合计满 2000 元立减 120 元。建议县区经理提前盘点客户库存与近 30 天动销，结合门店客群制定备货组合；优惠由系统在下单时自动核算，最终金额以采购单审核结果为准。',
+        imageTemplate: 'emerald', type: '满减', rule: '满2000减120', productIds: ['P1001','P1003','P1005'], priority: 1, start: today(-10), end: today(20), status: 'ACTIVE'
+      },
+      {
+        id: 'PM2', title: '会员专享价 · 慢病用药', summary: '慢病常备品种会员价，稳定门店复购',
+        description: '面向已激活会员客户开放慢病用药专享价格，重点覆盖二甲双胍缓释片和硝苯地平控释片。活动执行会员价 9 折，县区经理应优先联系慢病客群稳定、复购周期明确的药店，协助门店优化常备库存。下单时系统按会员政策自动计算优惠，不再与其他同优先级活动重复叠加。',
+        imageTemplate: 'blue', type: '会员价', rule: '会员价9折', productIds: ['P1004','P1008'], priority: 2, start: today(-5), end: today(40), status: 'ACTIVE'
+      },
+      {
+        id: 'PM3', title: '新客户首访 · 拜访物料', summary: '新客户首单支持计划，提升首次合作转化',
+        description: '新客户首次拜访配套政策，帮助县区经理完成门店建档、资质收集和首单转化。适用药品合计满 1000 元赠品牌保温杯 1 个，赠品数量有限，以兑换登记顺序为准。拜访前应确认客户证照、联系人和采购偏好，拜访后及时录入跟进记录，便于后续复购与会员积分运营。',
+        imageTemplate: 'gold', type: '买赠', rule: '满1000赠保温杯', productIds: ['P1002','P1009'], priority: 3, start: today(-2), end: today(25), status: 'DRAFT'
+      }
+    ];
+
+    var orders = [];
+    var statuses = ['REGISTERED', 'REGISTERED', 'REGISTERED', 'REGISTERED', 'REJECTED', 'REGISTERED', 'REGISTERED', 'REGISTERED'];
+    var payStatuses = ['PAID', 'PENDING', 'PENDING', 'PAID', 'CLOSED', 'PAID', 'PENDING', 'PENDING'];
+    for (var j = 0; j < 16; j++) {
+      var cust = customers[j % 12];
+      var items = [];
+      var n = 2 + (j % 3);
+      var total = 0;
+      for (var k = 0; k < n; k++) {
+        var prod = products[(j + k * 2) % 12];
+        var qty = 2 + ((j + k) % 5) * 3;
+        var sub = prod.price * qty;
+        total += sub;
+        items.push({ productId: prod.id, name: prod.name, spec: prod.spec, origin: prod.origin, img: prod.img, price: prod.price, qty: qty, subtotal: sub });
+      }
+      var payable = Math.round(total * 0.94 * 100) / 100;
+      orders.push({
+        id: 'O' + (5001 + j), orderNo: 'CG' + today().replace(/-/g, '') + String(5001 + j),
+        customerId: cust.id, customerName: cust.name, county: cust.county,
+        salesman: cust.owner, salesmanName: (SALESMEN.filter(function (s) { return s.username === cust.owner; })[0] || {}).name || '张明远',
+        items: items, totalAmount: total, discount: total - payable, payable: payable,
+        promotion: j % 3 === 0 ? '春季订货会·满2000减120' : (j % 3 === 1 ? '会员专享价' : '无'),
+        status: statuses[j % 8], paymentStatus: payStatuses[j % 8],
+        channel: ['微信支付', '支付宝', '账户支付'][j % 3],
+        createdAt: today(-Math.floor(j / 2)), reviewedAt: today(-Math.floor(j / 2) + 1)
+      });
+    }
+
+    var payments = orders.map(function (o, i) {
+      return {
+        id: 'PY' + (6001 + i), paymentNo: 'PAY' + String(6001 + i), orderNo: o.orderNo,
+        channel: o.channel, subject: o.channel === '微信支付' ? '医药公司微信' : (o.channel === '支付宝' ? '商家支付宝' : '公司银行账户'),
+        amount: o.payable, status: o.paymentStatus === 'PAID' ? 'PAID' : (o.paymentStatus === 'CLOSED' ? 'CLOSED' : 'PENDING'),
+        paidAt: o.paymentStatus === 'PAID' ? o.createdAt : null, voucher: null,
+        createdAt: o.createdAt
+      };
+    });
+
+    var paymentSubjects = [
+      { id: 'PS1', channel: '微信支付', type: '医药公司微信', name: '海涛团队订货系统官方微信', account: 'hr-med-official', bank: '—', priority: 1, status: 'ACTIVE' },
+      { id: 'PS2', channel: '微信支付', type: '商家微信', name: '承德一部商家微信', account: 'wx_cd1_2026', bank: '—', priority: 2, status: 'ACTIVE' },
+      { id: 'PS3', channel: '支付宝', type: '商家支付宝', name: '海涛团队订货系统旗舰店', account: 'hr-med@163.com', bank: '—', priority: 1, status: 'ACTIVE' },
+      { id: 'PS4', channel: '账户支付', type: '公司银行账户', name: '海涛团队订货系统有限公司', account: '6222 **** **** 8891', bank: '中国银行承德分行', priority: 1, status: 'ACTIVE' }
+    ];
+
+    var reminders = [
+      { id: 'M1', topic: '销售复盘', title: '春季销售复盘会', time: today() + ' 15:00', content: '请各县区经理携带本月采购单与客户资质汇总表参会。会议将同步 Q2 活动政策与积分兑换规则调整，请提前10分钟到场。', scope: '全员', status: 'SENT', sentAt: today() + ' 09:20', reach: 28, read: 19 },
+      { id: 'M2', topic: '政策培训', title: '新版活动政策培训', time: today(2) + ' 10:00', content: '讲解满减、会员价与买赠三类规则的叠加逻辑，以及前端展示口径。', scope: '双桥区', status: 'SENT', sentAt: today() + ' 10:05', reach: 8, read: 3 },
+      { id: 'M3', topic: '积分规则', title: '积分兑换规则调整说明', time: today(5) + ' 14:30', content: '积分有效期与兑换商品限购数量调整，请提前知悉。', scope: '全员', status: 'DRAFT', sentAt: null, reach: 0, read: 0 }
+    ];
+
+    var notifications = [
+      { id: 'N1', userId: 'salesman', title: '春季销售复盘会', content: reminders[0].content, type: 'MEETING', read: false, createdAt: today() + ' 09:20' },
+      { id: 'N2', userId: 'salesman', title: '采购单已审核通过', content: '采购单 ' + orders[0].orderNo + ' 已通过审核，可进行支付。', type: 'ORDER', read: true, createdAt: today() + ' 08:40' },
+      { id: 'N3', userId: 'salesman', title: '积分到账提醒', content: '本店积分 +1,280，当前可用积分 12,860。', type: 'POINTS', read: false, createdAt: today(-1) + ' 17:30' },
+      { id: 'N4', userId: 'salesman', title: '客户账号已激活', content: '仁和大药房客户账号已通过审核并激活。', type: 'ACCOUNT', read: true, createdAt: today(-2) + ' 11:15' }
+    ];
+
+    var ledgers = [];
+    accounts.forEach(function (a, i) {
+      var earned = a.totalEarned;
+      var redeemed = a.totalRedeemed;
+      var n = 0;
+      while (earned > 0 && n < 6) {
+        var pts = Math.min(earned, n === 0 ? Math.round(earned * 0.4) : 800 + (i % 4) * 220);
+        if (pts <= 0) break;
+        ledgers.push({ id: 'PL' + (7001 + ledgers.length), customerAccountId: a.id, type: 'EARN', points: pts,
+          balanceAfter: earned - redeemed, orderNo: 'CG' + today(-n * 3).replace(/-/g, '') + String(5001 + i),
+          note: '订单支付成功，按实付金额1元=1分', createdAt: today(-n * 3) });
+        earned -= pts; n++;
+      }
+      if (redeemed > 0) {
+        ledgers.push({ id: 'PL' + (7001 + ledgers.length), customerAccountId: a.id, type: 'REDEEM', points: -redeemed,
+          balanceAfter: a.points, redemptionId: 'RD' + (8001 + i), note: '积分商城兑换礼品', createdAt: today(-2) });
+      }
+      if (i === 3) ledgers.push({ id: 'PL' + (7001 + ledgers.length), customerAccountId: a.id, type: 'REVERSE', points: -260,
+        balanceAfter: a.points, orderNo: orders[4] && orders[4].orderNo, note: '订单退款，积分按比例冲回', createdAt: today(-4) });
+    });
+
+    var redemptions = [
+      { id: 'RD8001', no: 'DH20261203001', customerAccountId: 'CA3001', giftId: 'G7001', customerName: '仁和大药房', productName: '恒温保温杯', points: 1000, qty: 1, status: 'COMPLETED', operator: '张明远', createdAt: today(-6), trackingNo: 'SF1234567890' },
+      { id: 'RD8002', no: 'DH20261203002', customerAccountId: 'CA3003', giftId: 'G7002', customerName: '百姓大药房', productName: '品牌双肩包', points: 2500, qty: 1, status: 'SHIPPED', operator: '陈丽', createdAt: today(-3), trackingNo: 'SF9876543210' },
+      { id: 'RD8003', no: 'DH20261203003', customerAccountId: 'CA3005', giftId: 'G7004', customerName: '同德堂药房', productName: '电子血压计', points: 8000, qty: 1, status: 'PENDING_FULFILL', operator: '张明远', createdAt: today(-1), trackingNo: null },
+      { id: 'RD8004', no: 'DH20261203004', customerAccountId: 'CA3008', giftId: 'G7003', customerName: '立健药店', productName: '精制礼盒套装', points: 5000, qty: 1, status: 'CANCELLED', operator: '刘伟', createdAt: today(-5), trackingNo: null }
+    ];
+
+    var registrations = [
+      { id: 'R9001', username: 'sunhao', name: '孙浩', county: '兴隆县', team: '承德三部', phone: '18831409900', status: 'PENDING', ip: '192.168.1.28', submittedAt: today(), note: '' },
+      { id: 'R9002', username: 'zhouxia', name: '周霞', county: '滦平县', team: '承德四部', phone: '18731434433', status: 'PENDING', ip: '192.168.1.66', submittedAt: today(-1), note: '' },
+      { id: 'R9003', username: 'wukai', name: '吴凯', county: '隆化县', team: '承德四部', phone: '18631482211', status: 'APPROVED', ip: '192.168.1.91', submittedAt: today(-4), note: '资料齐全' }
+    ];
+
+    var tasks = [
+      { id: 'T1', title: '仁和大药房 · 季度回访', type: '拜访', owner: 'salesman', customer: '仁和大药房', date: today(), status: '待执行', note: '确认Q2订购计划' },
+      { id: 'T2', title: '康泰医药 · 资质 renewal', type: '任务', owner: 'salesman', customer: '康泰医药连锁', date: today(1), status: '待执行', note: '收集GSP证书' },
+      { id: 'T3', title: '百姓大药房 · 积分兑换回访', type: '拜访', owner: 'salesman', customer: '百姓大药房', date: today(-1), status: '已完成', note: '兑换单已发货' }
+    ];
+
+    var auditLogs = [
+      { id: 'A1', actor: '李佳', action: '审核通过县区经理注册', target: '吴凯', at: today(-4) + ' 10:22', ip: '10.0.0.12' },
+      { id: 'A2', actor: '李佳', action: '启用客户账号', target: '漱玉平民大药房', at: today(-3) + ' 09:15', ip: '10.0.0.12' },
+      { id: 'A3', actor: '张明远', action: '代客户兑换礼品', target: '恒温保温杯 ×1', at: today(-6) + ' 16:40', ip: '192.168.1.28' },
+      { id: 'A4', actor: '李佳', action: '修改积分规则', target: '1元=1分 → 保持不变', at: today(-8) + ' 14:05', ip: '10.0.0.12' }
+    ];
+
+    return {
+      users: SALESMEN, registrations: registrations, customers: customers, customerAccounts: accounts,
+      licenses: licenses, products: products, warehouses: WAREHOUSES, shippers: SHIPPERS, promotions: promotions, carts: {}, orders: orders,
+      payments: payments, paymentSubjects: paymentSubjects, meetingReminders: reminders,
+      notifications: notifications, pointsRules: [{ id: 'PR1', earnRate: 1, rounding: 'DOWN', timing: 'PAID', expireMonths: 0, status: 'ACTIVE' }],
+      pointsLedgers: ledgers, giftProducts: GIFTS.map(function (g, i) {
+        return { id: 'G' + (7001 + i), name: g.name, spec: g.spec, points: g.points, stock: g.stock, img: g.img, limit: 2, status: 'ACTIVE' };
+      }),
+      pointRedemptions: redemptions, auditLogs: auditLogs, tasks: tasks,
+      counties: COUNTY_DEFS.map(function (item) { return clone(item); }), meta: { lastSync: today() }
+    };
+  }
+
+  var data;
+  try {
+    var raw = global.localStorage && global.localStorage.getItem(KEY);
+    data = raw ? JSON.parse(raw) : seed();
+  } catch (e) { data = seed(); }
+
+  function save() {
+    try { global.localStorage && global.localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function get(entity) { return data[entity]; }
+  function find(entity, id) {
+    var arr = data[entity] || [];
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id || arr[i].username === id || arr[i].login === id) return arr[i];
+    return null;
+  }
+  function regionForCounty(county) {
+    var value = String(county || '').trim();
+    if (!value) return '';
+    return '承德地区';
+  }
+  function areasForRegion(regionName, customAreas) {
+    if (customAreas && customAreas.length) {
+      return customAreas.filter(function (item) { return CHENGDE_AREAS.indexOf(item) >= 0; });
+    }
+    return CHENGDE_AREAS.slice();
+  }
+  function countyAll() {
+    var rows = data && data.counties;
+    if (Array.isArray(rows) && rows.length && typeof rows[0] === 'object') return clone(rows);
+    return clone(COUNTY_DEFS);
+  }
+  function countyByName(name) {
+    var rows = countyAll();
+    for (var i = 0; i < rows.length; i++) if (rows[i].name === name) return rows[i];
+    return null;
+  }
+  function countyGroups() {
+    var order = ['市区', '县', '自治县', '县级市'];
+    var map = {};
+    countyAll().filter(function (item) { return item.status !== 'INACTIVE'; }).forEach(function (item) {
+      var group = item.group || '其他';
+      (map[group] = map[group] || []).push(item);
+    });
+    return order.filter(function (group) { return map[group] && map[group].length; }).map(function (group) {
+      return { group: group, items: map[group] };
+    });
+  }
+  function authorizedRegion(user) {
+    var u = find('users', user || global.__CLOUD_USER__ || 'salesman') || {};
+    return u.authorizedRegion || regionForCounty(u.county) || (data.authorization && data.authorization.region) || '承德地区';
+  }
+  function authorizedAreas(user) {
+    var u = find('users', user || global.__CLOUD_USER__ || 'salesman') || {};
+    return areasForRegion(u.authorizedRegion || regionForCounty(u.county), u.authorizedAreas || []);
+  }
+  function insert(entity, obj) {
+    obj.id = obj.id || uid(entity.slice(0, 2).toUpperCase());
+    (data[entity] = data[entity] || []).unshift(obj); save();
+    var pending = persistEntity('create', entity, obj);
+    try {
+      Object.defineProperty(obj, '__persistPromise', {
+        value: pending, enumerable: false, configurable: true
+      });
+    } catch (e) {}
+    return obj;
+  }
+  function update(entity, id, patch) {
+    var o = find(entity, id); if (!o) return null;
+    Object.keys(patch).forEach(function (k) { o[k] = patch[k]; }); save();
+    var pending = persistEntity('update', entity, o, patch);
+    try {
+      Object.defineProperty(o, '__persistPromise', {
+        value: pending, enumerable: false, configurable: true
+      });
+    } catch (e) {}
+    return o;
+  }
+  function remove(entity, id) {
+    var arr = data[entity] || [];
+    var i = arr.findIndex(function (x) { return x.id === id; });
+    if (i >= 0) {
+      arr.splice(i, 1); save();
+      persistEntity('remove', entity, { id: id });
+      return true;
+    }
+    return false;
+  }
+  function reset() { data = seed(); save(); }
+  function persistEntity(kind, entity, obj, patch) {
+    if (window.__STORE_SILENT__ || location.protocol === 'file:' || !window.__ACTIONS__) {
+      return Promise.resolve({ skipped: true });
+    }
+    var auto = ['products', 'warehouses', 'shippers', 'promotions', 'paymentSubjects', 'meetingReminders',
+      'giftProducts', 'pointsRules', 'customers', 'customerAccounts', 'licenses', 'users', 'tasks'];
+    if (auto.indexOf(entity) < 0) return Promise.resolve({ skipped: true });
+    var adminEntities = ['products', 'warehouses', 'shippers', 'promotions', 'paymentSubjects',
+      'meetingReminders', 'giftProducts', 'pointsRules', 'users'];
+    if (adminEntities.indexOf(entity) >= 0 &&
+        ['super_admin', 'county_admin', 'finance', 'operator'].indexOf(window.__CLOUD_ROLE__) < 0) {
+      return Promise.resolve({ skipped: true });
+    }
+    var req;
+    if (kind === 'create') req = window.__ACTIONS__.entityCreate(entity, obj);
+    else if (kind === 'update') req = window.__ACTIONS__.entityUpdate(entity, obj.id || obj.username || obj.login, patch);
+    else req = window.__ACTIONS__.entityRemove(entity, obj.id);
+    req.catch(function (e) {
+      if (global.Store && global.Store.toast) global.Store.toast(e.message || '数据保存失败', 'err');
+    });
+    return req;
+  }
+
+  /* 个人偏好设置（按用户隔离的对象，随主数据持久化） */
+  function defaultSettings(user) {
+    var profile = (data.users || []).filter(function (item) { return item.username === user; })[0] || {};
+    return { name: profile.name || '', phone: profile.phone || '', county: profile.county || '', team: profile.team || '',
+      notifyMeeting: true, notifyAudit: true, notifyPoints: true, notifyOrders: true,
+      payDefault: 'WECHAT', language: 'zh-CN', motion: true };
+  }
+  function getSettings(user) {
+    if (!data.settings) data.settings = {};
+    if (!data.settings[user]) data.settings[user] = defaultSettings(user);
+    return data.settings[user];
+  }
+  function setSettings(user, patch) {
+    var s = getSettings(user);
+    Object.keys(patch).forEach(function (k) { s[k] = patch[k]; });
+    save();
+    if (!window.__STORE_SILENT__ && location.protocol !== 'file:' && window.__ACTIONS__) {
+      window.__ACTIONS__.saveSettings(s).catch(function () {});
+    }
+    return s;
+  }
+
+  function cartKey(owner) { return 'cart_' + owner; }
+  function getCart(owner) { return data.carts[cartKey(owner)] || []; }
+  function setCart(owner, items) {
+    data.carts[cartKey(owner)] = items; save();
+    if (!window.__STORE_SILENT__ && location.protocol !== 'file:' && window.__ACTIONS__) {
+      window.__ACTIONS__.saveCart(items, owner).catch(function () {});
+    }
+  }
+  function addToCart(owner, productId, qty) {
+    var items = getCart(owner);
+    var line = items.filter(function (i) { return i.productId === productId; })[0];
+    if (line) line.qty += (qty || 1); else items.push({ productId: productId, qty: qty || 1 });
+    setCart(owner, items); return items;
+  }
+  function setQty(owner, productId, qty) {
+    var items = getCart(owner);
+    var line = items.filter(function (i) { return i.productId === productId; })[0];
+    if (line) { if (qty <= 0) items = items.filter(function (i) { return i.productId !== productId; }); else line.qty = qty; }
+    setCart(owner, items); return items;
+  }
+  function clearCart(owner) { setCart(owner, []); }
+
+  function accountForCustomer(customerId) {
+    return (data.customerAccounts || []).filter(function (a) { return a.customerId === customerId; })[0] || null;
+  }
+  function customerForAccount(accountId) {
+    var a = find('customerAccounts', accountId);
+    return a ? find('customers', a.customerId) : null;
+  }
+  function addPoints(accountId, pts, type, note, ref) {
+    var a = find('customerAccounts', accountId); if (!a) return null;
+    a.points = Math.max(0, a.points + pts);
+    if (pts > 0) a.totalEarned += pts;
+    if (type === 'REDEEM' && pts < 0) a.totalRedeemed += -pts;
+    if (type === 'REVERSE' && pts < 0) a.totalReversed += -pts;
+    insert('pointsLedgers', {
+      customerAccountId: accountId, type: type, points: pts, balanceAfter: a.points,
+      orderNo: ref && ref.orderNo || null, redemptionId: ref && ref.redemptionId || null,
+      note: note || '', createdAt: today()
+    });
+    save(); return a;
+  }
+  function rankings(county, start, end) {
+    var map = {};
+    data.orders.forEach(function (o) {
+      if (county && county !== '全部' && o.county !== county) return;
+      if (start && o.createdAt < start) return;
+      if (end && o.createdAt > end) return;
+      if (!map[o.salesman]) map[o.salesman] = { salesman: o.salesman, name: o.salesmanName, county: o.county, orders: 0, amount: 0 };
+      var m = map[o.salesman];
+      if (o.status !== 'REJECTED') { m.orders++; m.amount += o.payable; }
+    });
+    return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return b.amount - a.amount; });
+  }
+  function toast(msg, type) {
+    var el = document.getElementById('global-toast');
+    if (!el) { el = document.createElement('div'); el.id = 'global-toast'; el.className = 'toast'; document.body.appendChild(el); }
+    el.className = 'toast show' + (type === 'err' ? ' err' : '');
+    el.innerHTML = '<i class="ti">' + (type === 'err' ? '!' : '✓') + '</i><span>' + msg + '</span>';
+    clearTimeout(el._t); el._t = setTimeout(function () { el.className = 'toast'; }, 2200);
+  }
+  function ripple(e) {
+    var btn = e.currentTarget;
+    var r = btn.getBoundingClientRect();
+    var s = document.createElement('span'); s.className = 'ripple';
+    s.style.left = ((e.clientX || r.left + r.width / 2) - r.left - 10) + 'px';
+    s.style.top = ((e.clientY || r.top + r.height / 2) - r.top - 10) + 'px';
+    btn.appendChild(s); setTimeout(function () { s.remove(); }, 600);
+  }
+  function bindRipples(root) {
+    (root || document).querySelectorAll('.btn').forEach(function (b) {
+      if (b._rip) return; b._rip = true; b.addEventListener('click', ripple);
+    });
+  }
+  function confetti() {
+    var c = document.createElement('div'); c.className = 'confetti'; document.body.appendChild(c);
+    var colors = ['#C9A84C', '#F5E6B8', '#0F766E', '#14B8A6', '#E9C46A'];
+    for (var i = 0; i < 36; i++) {
+      var s = document.createElement('i');
+      s.style.left = Math.random() * 100 + '%'; s.style.background = colors[i % colors.length];
+      s.style.setProperty('--dur', (1.4 + Math.random() * 1.3) + 's');
+      s.style.setProperty('--delay', (Math.random() * .4) + 's');
+      c.appendChild(s);
+    }
+    setTimeout(function () { c.remove(); }, 3200);
+  }
+  function svgBox(letter) {
+    var direct = String(letter || '');
+    if (/^(data:image\/|https?:\/\/|\/uploads\/)/.test(direct)) {
+      return '<img src="' + direct.replace(/["<>]/g, '') + '" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit">';
+    }
+    var cs = { A: ['#D9EDE7', '#8FC7BA'], B: ['#E8F0FA', '#9BBEE8'], C: ['#F7EAD8', '#E0BE8C'], D: ['#EDE7F6', '#BBA7D8'], E: ['#FCE8E6', '#E8A9A3'], F: ['#E6F4E9', '#9DCBAA'], G: ['#E8F0FA', '#A5BFE0'], H: ['#F3EDE6', '#D4B79A'], I: ['#E6F5F2', '#9ED8CE'], J: ['#FDF3E3', '#E5C98F'], K: ['#E8EEF2', '#AFC0CC'], L: ['#F5F0E0', '#D9C98F'] };
+    var c = cs[letter] || cs.A;
+    return '<svg viewBox="0 0 60 72" width="30" height="36"><rect x="8" y="12" width="44" height="54" rx="5" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="1.5"/><rect x="8" y="12" width="44" height="12" rx="5" fill="' + c[1] + '"/><rect x="14" y="32" width="32" height="4" rx="2" fill="' + c[1] + '" opacity=".7"/><rect x="14" y="40" width="22" height="3" rx="1.5" fill="' + c[1] + '" opacity=".5"/><circle cx="30" cy="54" r="7" fill="none" stroke="' + c[1] + '" stroke-width="1.5"/></svg>';
+  }
+  var STATUS_LABELS = {
+    ACTIVE: '已启用', REGISTERED: '已登记', PICKED: '仓库已配货', RECEIVED: '已收货',
+    PENDING: '待审核', PENDING_REVIEW: '待审核', REJECTED: '已驳回', DISABLED: '已禁用',
+    LOCKED: '已锁定', PAID: '已支付', NOT_REQUIRED: '无需付款', CLOSED: '已关闭',
+    FAILED: '失败', APPROVED: '已通过', SENT: '已发送', DRAFT: '草稿', EXPIRED: '已过期',
+    OFFLINE: '已下架', COMPLETED: '已完成', SHIPPED: '已发货', DELIVERED: '已送达',
+    PENDING_FULFILL: '待发货', CANCELLED: '已取消', CREATED: '已创建',
+    NEED_MORE_INFO: '待补充', SUCCESS: '成功', EARN: '积分发放', REDEEM: '积分兑换',
+    REVERSE: '积分冲回', REFUND: '积分退还', 待执行: '待执行', 已完成: '已完成'
+  };
+  var STATUS_STYLES = {
+    ACTIVE: 'ok', REGISTERED: 'ok', PICKED: 'info', RECEIVED: 'ok',
+    PENDING: 'warn', PENDING_REVIEW: 'warn', REJECTED: 'err', DISABLED: 'muted',
+    LOCKED: 'err', PAID: 'ok', NOT_REQUIRED: 'ok', CLOSED: 'muted', FAILED: 'err',
+    APPROVED: 'ok', SENT: 'ok', DRAFT: 'muted', EXPIRED: 'muted', OFFLINE: 'muted',
+    COMPLETED: 'ok', SHIPPED: 'info', DELIVERED: 'ok', PENDING_FULFILL: 'warn',
+    CANCELLED: 'muted', CREATED: 'info', NEED_MORE_INFO: 'warn', SUCCESS: 'ok',
+    EARN: 'ok', REDEEM: 'info', REVERSE: 'warn', REFUND: 'warn', 待执行: 'warn', 已完成: 'ok'
+  };
+  var ROLE_LABELS = {
+    super_admin: '超级管理员', ADMIN: '超级管理员',
+    county_admin: '县区管理员', COUNTY_ADMIN: '县区管理员',
+    finance: '财务审核员', FINANCE: '财务审核员',
+    operator: '运营人员', OPERATOR: '运营人员',
+    salesman: '县区经理'
+  };
+  function statusLabel(status) { return STATUS_LABELS[status] || status || '—'; }
+  function roleLabel(role) {
+    return ROLE_LABELS[role] || ROLE_LABELS[String(role || '').toUpperCase()] || '管理员';
+  }
+  function statusBadge(s) {
+    var m = [statusLabel(s), STATUS_STYLES[s] || 'muted'];
+    return '<span class="badge ' + m[1] + '">' + m[0] + '</span>';
+  }
+  var QUALIFICATION_TEMPLATES = {
+    PHARMACY: {
+      label: '药店',
+      primaryLabel: '药品经营许可证编号',
+      documents: [
+        { category: 'BUSINESS_LICENSE', label: '营业执照', required: true, hint: '经营范围应包含药品零售或相关经营项目' },
+        { category: 'DRUG_LICENSE', label: '药品经营许可证', required: true, hint: '许可证须在有效期内' },
+        { category: 'ID_FRONT', label: '负责人身份证复印件（人像面）', required: true, hint: '与营业执照法定代表人或负责人一致' },
+        { category: 'ID_BACK', label: '负责人身份证复印件（国徽面）', required: true, hint: '证件边缘和号码须完整清晰' },
+        { category: 'RECEIVING_AUTHORIZATION', label: '收货委托书/提货授权书', required: true, hint: '载明提货人、身份证号及授权范围' },
+        { category: 'INVOICE_INFO', label: '开票资料', required: false, hint: '开票名称、税号及地址电话' }
+      ]
+    },
+    CLINIC: {
+      label: '诊所',
+      primaryLabel: '医疗机构执业许可证编号',
+      documents: [
+        { category: 'MEDICAL_LICENSE', label: '医疗机构执业许可证或诊所备案证', required: true, hint: '提供其中一种，机构名称和诊疗科目须清晰完整' },
+        { category: 'ID_FRONT', label: '负责人身份证复印件（人像面）', required: true, hint: '与医疗机构执业许可证负责人一致' },
+        { category: 'ID_BACK', label: '负责人身份证复印件（国徽面）', required: true, hint: '证件边缘和号码须完整清晰' },
+        { category: 'RECEIVING_AUTHORIZATION', label: '收货委托书/提货授权书', required: true, hint: '载明提货人、身份证号及授权范围' }
+      ]
+    }
+  };
+  function qualificationTypeOf(customerOrLicense) {
+    var source = customerOrLicense || {};
+    var type = String(source.customerType || source.applicantType || '').toUpperCase();
+    if (QUALIFICATION_TEMPLATES[type]) return type;
+    var name = String(source.customerName || source.name || '');
+    return /(?:诊所|门诊|卫生室|卫生院|医疗中心)/.test(name) ? 'CLINIC' : 'PHARMACY';
+  }
+  function qualificationTemplate(type) {
+    var key = QUALIFICATION_TEMPLATES[String(type || '').toUpperCase()] ? String(type).toUpperCase() : qualificationTypeOf(type);
+    var template = QUALIFICATION_TEMPLATES[key];
+    return {
+      type: key,
+      label: template.label,
+      primaryLabel: template.primaryLabel,
+      documents: template.documents.map(function (doc) { return Object.assign({}, doc); })
+    };
+  }
+  function qualificationDocuments(license) {
+    return license && Array.isArray(license.documents)
+      ? license.documents.filter(function (doc) { return doc && doc.id && doc.category; })
+      : [];
+  }
+  function qualificationMissing(license) {
+    var template = qualificationTemplate(qualificationTypeOf(license));
+    var have = {};
+    qualificationDocuments(license).forEach(function (doc) { have[doc.category] = true; });
+    return template.documents.filter(function (doc) { return doc.required && !have[doc.category]; });
+  }
+  function qualificationProgress(license) {
+    var template = qualificationTemplate(qualificationTypeOf(license));
+    var required = template.documents.filter(function (doc) { return doc.required; });
+    var have = {};
+    qualificationDocuments(license).forEach(function (doc) { have[doc.category] = true; });
+    return {
+      complete: required.filter(function (doc) { return have[doc.category]; }).length,
+      required: required.length,
+      missing: qualificationMissing(license)
+    };
+  }
+  function fmtDate(d) { return d || '—'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  global.Store = {
+    KEY: KEY, data: data, seed: seed, reset: reset, save: save, get: get, find: find, insert: insert, update: update, remove: remove,
+    countyAll: countyAll, countyGroups: countyGroups, countyByName: countyByName,
+    getSettings: getSettings, setSettings: setSettings,
+    uid: uid, today: today, splitDateTime: splitDateTime, timeSelectOptions: timeSelectOptions,
+    money: money, clone: clone, esc: esc,
+    getCart: getCart, setCart: setCart, addToCart: addToCart, setQty: setQty, clearCart: clearCart,
+    accountForCustomer: accountForCustomer, customerForAccount: customerForAccount, addPoints: addPoints,
+    rankings: rankings, toast: toast, ripple: ripple, bindRipples: bindRipples, confetti: confetti,
+    svgBox: svgBox, statusBadge: statusBadge, statusLabel: statusLabel, roleLabel: roleLabel,
+    fmtDate: fmtDate, counts: COUNTIES,
+    qualificationTemplate: qualificationTemplate, qualificationTypeOf: qualificationTypeOf,
+    qualificationDocuments: qualificationDocuments, qualificationMissing: qualificationMissing,
+    qualificationProgress: qualificationProgress,
+    productCategories: PRODUCT_CATEGORIES.slice(), normalizeProductCategory: normalizeProductCategory,
+    regions: REGIONS, regionForCounty: regionForCounty, areasForRegion: areasForRegion,
+    authorizedRegion: authorizedRegion, authorizedAreas: authorizedAreas
+  };
+})(window);
+
+</script>
+<script>
+</script>
+</body>
+</html>

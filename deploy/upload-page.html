@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产品图片上传 · 医药 B2B 渠道订货系统</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; font-family:"Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif;
+         background:#F2F7F6; color:#1F2D2C; font-size:14px; line-height:1.6; }
+  .wrap { max-width:880px; margin:0 auto; }
+  .head { background:linear-gradient(135deg,#0F766E,#134E4A); color:#fff; border-radius:14px; padding:22px 26px; margin-bottom:18px; }
+  .head h1 { margin:0 0 6px; font-size:20px; font-weight:500; }
+  .head p { margin:0; opacity:.86; font-size:13px; }
+  .card { background:#fff; border:1px solid #DDE9E6; border-radius:14px; padding:22px 26px; margin-bottom:16px; }
+  h2 { font-size:15px; font-weight:500; margin:0 0 14px; color:#0F766E; }
+  label { display:block; font-size:13px; color:#5F6B6A; margin-bottom:6px; }
+  select, input[type=file], button { font-family:inherit; font-size:14px; }
+  select { width:100%; padding:10px 12px; border:1px solid #CBD9D6; border-radius:8px; background:#fff; }
+  input[type=file] { width:100%; padding:10px; border:1px dashed #9FC3BC; border-radius:8px; background:#FAFDFC; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .btn { margin-top:16px; width:100%; padding:12px; border:0; border-radius:8px; background:#0F766E;
+         color:#fff; font-size:15px; cursor:pointer; }
+  .btn:hover { background:#0C6259; }
+  .btn:disabled { background:#9CB8B3; cursor:not-allowed; }
+  .hint { font-size:12px; color:#7A8785; margin-top:10px; }
+  .msg { margin-top:14px; padding:10px 14px; border-radius:8px; font-size:13px; display:none; }
+  .msg.ok { display:block; background:#E7F4F1; color:#0F6259; }
+  .msg.err { display:block; background:#FBEAE8; color:#9A3B33; }
+  .preview { margin-top:14px; display:none; gap:16px; align-items:flex-end; }
+  .preview.show { display:flex; }
+  .preview figure { margin:0; text-align:center; }
+  .preview img { display:block; border:1px solid #DDE9E6; border-radius:8px; background:#fff; object-fit:contain; }
+  .preview figcaption { font-size:12px; color:#7A8785; margin-top:6px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid #EDF2F1; }
+  th { color:#5F6B6A; font-weight:500; background:#FAFDFC; }
+  td img { width:44px; height:44px; object-fit:cover; border-radius:6px; border:1px solid #DDE9E6; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:10px; background:#E7F4F1; color:#0F766E; font-size:12px; }
+  .foot { font-size:12px; color:#7A8785; text-align:center; padding:8px 0 24px; }
+  code { background:#EDF4F2; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>产品图片上传</h1>
+    <p>医药公司内部 B2B 渠道订货系统 · 图片以静态文件存放，不写入业务数据库</p>
+  </div>
+
+  <div class="card">
+    <h2>一、选择药品并上传</h2>
+    <div class="row">
+      <div>
+        <label for="product">药品 / 兑换商品</label>
+        <select id="product"><option value="">加载中…</option></select>
+      </div>
+      <div>
+        <label for="file">图片文件（JPG / PNG / WebP）</label>
+        <input type="file" id="file" accept="image/*">
+      </div>
+    </div>
+    <div class="hint">系统自动生成两档：列表缩略图（长边 400px，约 50KB）、详情大图（长边 1200px，不超过 300KB）。请勿上传微信压缩图、截图或超过 5MB 的原图。</div>
+    <div class="preview" id="preview">
+      <figure><img id="pv-thumb" width="120" height="120" alt="缩略图预览"><figcaption>列表缩略图</figcaption></figure>
+      <figure><img id="pv-full" width="180" height="180" alt="详情图预览"><figcaption>详情大图</figcaption></figure>
+    </div>
+    <button class="btn" id="submit" disabled>上传到服务器</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>二、已上传图片</h2>
+    <table>
+      <thead><tr><th>占位代号</th><th>药品</th><th>缩略图</th><th>更新时间</th></tr></thead>
+      <tbody id="list"><tr><td colspan="4">加载中…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    若页面提示「测试环境访问受限」，请在地址后加 <code>?t=访问口令</code> 后重新打开。<br>
+    图片规范详见《产品图片准备规范》；上传后的图片会自动出现在县区经理端购物广场。
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var products = [], images = {};
+  // 系统尚未播种 / 未打开过三端页面时的兜底清单（与 store.js 药品种子一致）
+  var FALLBACK = [
+    ['A','P1001','连花清瘟胶囊','0.35g×24粒/盒'], ['B','P1002','阿莫西林胶囊','0.25g×36粒/盒'],
+    ['C','P1003','复方丹参滴丸','27mg×180丸/瓶'], ['D','P1004','二甲双胍缓释片','0.5g×30片/盒'],
+    ['E','P1005','布洛芬缓释胶囊','0.3g×20粒/盒'], ['F','P1006','藿香正气口服液','10ml×10支/盒'],
+    ['G','P1007','头孢克肟分散片','0.1g×12片/盒'], ['H','P1008','硝苯地平控释片','30mg×7片/盒'],
+    ['I','P1009','板蓝根颗粒','10g×20袋/包'], ['J','P1010','奥美拉唑肠溶胶囊','20mg×21粒/盒'],
+    ['K','P1011','甘油果糖氯化钠注射液','250ml/瓶'], ['L','P1012','维生素C片','0.1g×100片/瓶']
+  ].map(function (a) { return { img: a[0], id: a[1], name: a[2], spec: a[3] }; });
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = $('product'), file = $('file'), btn = $('submit'), msg = $('msg');
+
+  function show(text, kind) {
+    msg.className = 'msg ' + kind;
+    msg.textContent = text;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function loadProducts() {
+    return fetch('/api/state', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (s) {
+        products = (s.data && s.data.products) || [];
+        if (!products.length) products = FALLBACK;
+        sel.innerHTML = products.map(function (p) {
+          return '<option value="' + esc(p.img) + '" data-id="' + esc(p.id) + '" data-name="' + esc(p.name) + '">' +
+            esc(p.id) + ' · ' + esc(p.name) + ' · ' + esc(p.spec) + '</option>';
+        }).join('');
+      });
+  }
+
+  function loadImages() {
+    return fetch('/api/images', { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (j) {
+        images = (j && j.images) || {};
+        var keys = Object.keys(images);
+        if (!keys.length) { $('list').innerHTML = '<tr><td colspan="4">尚未上传任何图片</td></tr>'; return; }
+        $('list').innerHTML = keys.map(function (k) {
+          var im = images[k];
+          return '<tr><td><span class="tag">' + esc(k) + '</span></td><td>' + esc(im.name || im.productId || '—') +
+            '</td><td><img src="' + esc(im.thumb) + '" alt=""></td><td>' + esc((im.updatedAt || '').slice(0, 19).replace('T', ' ')) + '</td></tr>';
+        }).join('');
+      });
+  }
+
+  // 前端 Canvas 压缩：服务器零依赖，不做重型图片处理
+  function compress(src, maxSide, quality) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        var w = Math.max(1, Math.round(img.width * scale));
+        var h = Math.max(1, Math.round(img.height * scale));
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        var out = cv.toDataURL('image/webp', quality);
+        if (out.indexOf('data:image/webp') !== 0) out = cv.toDataURL('image/jpeg', quality);
+        resolve(out);
+      };
+      img.onerror = function () { reject(new Error('图片解码失败，请更换文件')); };
+      img.src = src;
+    });
+  }
+
+  function readFile(f) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(fr.result); };
+      fr.onerror = function () { reject(new Error('读取文件失败')); };
+      fr.readAsDataURL(f);
+    });
+  }
+
+  var ready = null;
+  file.addEventListener('change', function () {
+    var f = file.files && file.files[0];
+    btn.disabled = true;
+    $('preview').className = 'preview';
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { show('单张原始文件不得超过 5 MB，请先压缩后再上传', 'err'); return; }
+    ready = readFile(f).then(function (src) {
+      return Promise.all([compress(src, 400, 0.78), compress(src, 1200, 0.85)]);
+    }).then(function (arr) {
+      $('pv-thumb').src = arr[0];
+      $('pv-full').src = arr[1];
+      $('preview').className = 'preview show';
+      show('已生成缩略图与详情图，点击「上传到服务器」完成提交', 'ok');
+      btn.disabled = false;
+      return arr;
+    }).catch(function (e) { show(e.message, 'err'); });
+  });
+
+  btn.addEventListener('click', function () {
+    var opt = sel.selectedOptions && sel.selectedOptions[0];
+    if (!opt || !opt.value) { show('请先选择药品', 'err'); return; }
+    btn.disabled = true;
+    show('正在上传…', 'ok');
+    Promise.resolve(ready).then(function (arr) {
+      if (!arr) throw new Error('请先选择图片文件');
+      return fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          key: opt.value,
+          productId: opt.getAttribute('data-id'),
+          name: opt.getAttribute('data-name'),
+          thumb: arr[0], full: arr[1]
+        })
+      });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || '上传失败');
+      show('上传成功：' + j.key + '（共 ' + Math.round(j.bytes / 1024) + ' KB，已生成缩略图与详情图）', 'ok');
+      return loadImages();
+    }).catch(function (e) { show('上传失败：' + e.message, 'err'); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  Promise.all([loadProducts(), loadImages()]).catch(function (e) {
+    show('加载失败：' + e.message + '（若提示访问受限，请在地址后加 ?t=访问口令）', 'err');
+  });
+})();
+</script>
+</body>
+</html>

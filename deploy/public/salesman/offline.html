@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3B36">
+<title>暂时离线 · 浩田医药订货</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;
+       background:linear-gradient(180deg,#0F4C46,#0B3B36 62%,#082E2A);
+       font:16px/1.7 -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;color:#173532}
+  .card{width:100%;max-width:360px;background:#fff;border-radius:20px;padding:30px 22px;text-align:center;
+        box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .logo{width:62px;height:62px;margin:0 auto 16px;border-radius:17px;display:grid;place-items:center;
+        background:linear-gradient(135deg,#F5E6B8,#C9A84C);color:#134E4A;font-size:25px;font-weight:800}
+  h1{font-size:20px;margin:0 0 8px}
+  p{font-size:13px;color:#6B7C79;margin:0 0 18px}
+  button{width:100%;border:0;border-radius:12px;padding:14px 0;background:#0F766E;color:#fff;
+         font:600 16px inherit}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">浩</div>
+  <h1>当前网络不可用</h1>
+  <p>业务数据保存在服务器，恢复网络后即可继续使用。为避免在共享设备上暴露上一位用户的数据，本页不会展示离线业务内容。</p>
+  <button onclick="location.reload()">重新连接</button>
+</div>
+</body>
+</html>

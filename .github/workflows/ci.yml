@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify generated deployment
+        run: |
+          test -f deploy/public/salesman/index.html
+          test -f deploy/public/admin-pc/index.html
+          test -f deploy/public/admin-mobile/index.html
+          test -f deploy/download/haotian-medical.apk
+          ! grep -R "salesman / 12345\|演示环境初始密码" deploy/public
+
+  e2e-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Run desktop and browser end-to-end tests
+        shell: powershell
+        run: npm run test:e2e

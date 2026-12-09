@@ -1,0 +1,26 @@
+name: Production smoke
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check production readiness
+        run: |
+          set -euo pipefail
+          body="$(curl -fsS --retry 3 --retry-delay 5 https://haotian-medical-ordering-production.up.railway.app/api/ready)"
+          echo "$body" | jq -e '.ok == true and .appVersion == "1.0.0" and .checks.database == "ok"'
+      - name: Check security headers
+        run: |
+          headers="$(curl -fsSI https://haotian-medical-ordering-production.up.railway.app/salesman/index.html)"
+          grep -qi '^strict-transport-security:' <<<"$headers"
+          grep -qi '^content-security-policy:' <<<"$headers"
+          grep -qi '^x-frame-options: DENY' <<<"$headers"
